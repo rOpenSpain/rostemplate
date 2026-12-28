@@ -23,9 +23,8 @@
 #' @inherit ros_actions_pkgdown_docs return
 #'
 #' @family github_actions
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' pkg <- file.path(tempdir(), "pkgdown-cron")

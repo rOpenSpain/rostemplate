@@ -4,8 +4,8 @@ about: Describe un error o justifica una nueva funcionalidad
 ---
 
 Describe brevemente el problema y el resultado que esperas. Para consultas,
-pregunta en <https://stackoverflow.com/> o
-<https://community.rstudio.com/>.
+pregunta en [**Stack Overflow**](https://stackoverflow.com/) o
+[**Posit Community**](https://forum.posit.co/).
 
 Incluye un ejemplo mínimo reproducible, o **reprex**. Si no conoces el paquete
 [**reprex**](https://reprex.tidyverse.org/), empieza por

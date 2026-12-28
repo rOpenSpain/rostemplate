@@ -27,9 +27,8 @@
 #'   `README` y [ros_pals] para las paletas de colores de **rOpenSpain**.
 #'
 #' @family branding
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' ros_badge_ropenspain(install = FALSE)

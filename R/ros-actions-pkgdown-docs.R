@@ -10,21 +10,20 @@
 #' Para publicar el sitio en la rama `gh-pages` en lugar de la carpeta `docs`,
 #' usa [ros_actions_pkgdown_branch()].
 #'
+#' @section Generación del sitio:
+#' Usa [ros_build()] para generar el sitio de forma local. Consulta
+#' [pkgdown::build_site()] para las opciones de generación.
+#'
 #' @param pkg Ruta a la raíz del paquete.
 #' @param overwrite Sobrescribe el flujo de trabajo si ya está instalado.
 #'
 #' @returns Devuelve [NULL][base::NULL] de forma invisible. Se llama por sus
 #'   efectos secundarios.
 #'
-#' @section Generación del sitio:
-#' Usa [ros_build()] para generar el sitio de forma local. Consulta
-#' [pkgdown::build_site()] para las opciones de generación.
-#'
 #' @family github_actions
 #' @family pkgdown
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' pkg <- file.path(tempdir(), "pkgdown-docs")

@@ -21,9 +21,8 @@
 #'   y publicar el sitio mediante GitHub Actions.
 #'
 #' @family pkgdown
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf interactive()
 #' ros_build()

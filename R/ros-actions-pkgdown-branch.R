@@ -15,9 +15,8 @@
 #'
 #' @family github_actions
 #' @family pkgdown
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' pkg <- file.path(tempdir(), "pkgdown-branch")

@@ -19,9 +19,8 @@
 #'
 #' @name ros_pals
 #' @rdname ros_pals
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf requireNamespace("scales", quietly = TRUE)
 #' scales::show_col(ros_green_pal(9))
