@@ -1,5 +1,8 @@
 url: "https://ropenspain.github.io/rostemplate"
 
+# Comprueba la configuración local en https://pkgdown.r-lib.org/articles/pkgdown.html#language
+lang: es
+
 template:
   bootstrap: 5
   package: rostemplate
@@ -11,6 +14,11 @@ template:
       site: "@rOpenSpain"
       creator: "@dhernangomez"
       card: summary_large_image
+
+# Opcional
+authors:
+  Diego Hernangómez:
+    href: https://github.com/dieghernan/
 
 reference:
 - title: Sitios pkgdown
@@ -40,14 +48,6 @@ reference:
   desc: Información general, autoría y enlaces del paquete.
 - contents:
   - rostemplate-package
-
-# Comprueba la configuración local en https://pkgdown.r-lib.org/articles/pkgdown.html#language
-lang: es
-
-# Opcional
-authors:
-  Diego Hernangómez:
-    href: https://github.com/dieghernan/
 
 articles:
 - title: Uso de la plantilla
