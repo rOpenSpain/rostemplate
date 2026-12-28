@@ -64,8 +64,9 @@ presencial o en línea.
 
 Los comportamientos abusivos, acosadores o inaceptables pueden
 comunicarse a las personas responsables de aplicar este código de
-conducta. Todas las quejas se revisarán e investigarán con prontitud y
-equidad.
+conducta mediante el correo electrónico del *maintainer* que figura en
+el archivo `DESCRIPTION`. Todas las quejas se revisarán e investigarán
+con prontitud y equidad.
 
 Las personas responsables de la comunidad deben respetar la privacidad y
 la seguridad de quien comunique cualquier incidente.

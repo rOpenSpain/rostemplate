@@ -15,7 +15,7 @@ Cuando tengas preparado el **reprex**, decide [dónde
 preguntar](https://www.tidyverse.org/help/#where-to-ask).
 
 - Para consultas, empieza en [**Posit
-  Community**](https://community.rstudio.com/) o [**Stack
+  Community**](https://forum.posit.co/) o [**Stack
   Overflow**](https://stackoverflow.com/), donde más personas podrán
   ayudarte.
 - Para errores, [abre una
@@ -28,7 +28,7 @@ requests](https://github.com/rOpenSpain/rostemplate/issues) para
 comprobar que el error no se haya comunicado o corregido ya en la
 versión de desarrollo. La búsqueda incluye por defecto
 `is:issue is:open`. Puedes [editar los
-calificadores](https://help.github.com/articles/searching-issues-and-pull-requests/)
+calificadores](https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests)
 según sea necesario, por ejemplo, `is:pr` o `is:closed`. Elimina
 `is:open` para buscar en todas las incidencias del repositorio, tanto
 abiertas como cerradas.

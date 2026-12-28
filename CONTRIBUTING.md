@@ -12,8 +12,9 @@ documentación directamente desde la interfaz web de **GitHub**, siempre
 que edites el archivo fuente. Por lo general, esto significa editar los
 [comentarios de
 **roxygen2**](https://roxygen2.r-lib.org/articles/roxygen2.html) en un
-archivo `.R`, no en un archivo `.Rd`. La primera línea del archivo `.Rd`
-indica qué archivo `.R` lo genera.
+archivo `.R`, no en un archivo `.Rd`. El comentario «Please edit
+documentation in», en la segunda línea del archivo `.Rd`, indica qué
+archivo `.R` lo genera.
 
 ## Cambios de mayor alcance
 
@@ -22,7 +23,7 @@ confirma que el equipo de **rOpenSpain** considera que es necesario. Si
 encuentras un error, abre una incidencia que lo ilustre con un
 [**reprex**](https://www.tidyverse.org/help/#reprex) mínimo. Esto
 también te ayudará a escribir una prueba unitaria si es necesario.
-Consulta nuestra guía sobre [cómo crear una buena
+Consulta la guía de **tidyverse** sobre [cómo crear una buena
 incidencia](https://code-review.tidyverse.org/issues/) para obtener más
 recomendaciones.
 
@@ -32,9 +33,10 @@ recomendaciones.
   antes, usa
   `usethis::create_from_github("rOpenSpain/rostemplate", fork = TRUE)`.
 - Instala todas las dependencias de desarrollo con
-  `devtools::install_dev_deps()` y comprueba que el paquete supera
-  `R CMD check` mediante `devtools::check()`. Si la comprobación no
-  termina sin problemas, pide ayuda antes de continuar.
+  [`pak::local_install_dev_deps()`](https://pak.r-lib.org/reference/local_install_dev_deps.html)
+  y comprueba que el paquete supera `R CMD check` mediante
+  `devtools::check()`. Si la comprobación no termina sin problemas, pide
+  ayuda antes de continuar.
 - Crea una rama de **Git** para el *pull request* (PR) mediante
   `usethis::pr_init("descripcion-breve-del-cambio")`.
 - Realiza los cambios, crea los *commits* en **Git** y abre el PR
@@ -43,8 +45,9 @@ recomendaciones.
   Sigue después las indicaciones del navegador. El título del PR debe
   describir brevemente el cambio y su cuerpo debe contener
   `Fixes #numero-de-incidencia`.
-- Para cambios visibles para el usuario, añade una viñeta al principio
-  de `NEWS.md`, justo después del primer encabezado. Sigue el estilo
+- Para cambios visibles para el usuario, añade una viñeta a la sección
+  de desarrollo de `NEWS.md`. Coloca primero las que no mencionan una
+  función y ordena el resto alfabéticamente por función. Sigue el estilo
   descrito en <https://style.tidyverse.org/news.html>.
 
 ### Estilo del código
@@ -55,7 +58,7 @@ recomendaciones.
   pero no reformatees código que no esté relacionado con el PR.
 - Usamos [**roxygen2**](https://cran.r-project.org/package=roxygen2) con
   sintaxis
-  [**Markdown**](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd-formatting.html)
+  [**Markdown**](https://roxygen2.r-lib.org/articles/rd-formatting.html)
   para la documentación.
 - Usamos [**testthat**](https://cran.r-project.org/package=testthat)
   para las pruebas unitarias. Las contribuciones que incluyen pruebas
