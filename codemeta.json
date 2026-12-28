@@ -228,7 +228,7 @@
     "SystemRequirements": null
   },
   "isPartOf": "https://ropenspain.es/",
-  "keywords": ["github-actions", "pkgdown", "r", "r-package", "ropenspain", "rstats", "template", "yaml"],
+  "keywords": ["github-actions", "pkgdown", "pkgdown-template", "r", "r-package", "ropenspain", "rstats"],
   "fileSize": "678.15KB",
   "citation": [
     {
