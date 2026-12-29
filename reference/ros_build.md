@@ -27,12 +27,10 @@ llama por sus efectos secundarios.
 
 ## Detalles
 
-La única diferencia con
-[`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html)
-es que te recuerda los pasos a seguir para configurar rostemplate y pide
-confirmación antes de ejecutar
+Esta función crea o actualiza `.Rbuildignore` antes de pedirte que
+confirmes la configuración de `_pkgdown.yml`. Si confirmas, ejecuta
 [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html).
-El resultado se genera en la carpeta `docs`.
+Por defecto, el sitio se genera en la carpeta `docs`.
 
 A diferencia de
 [`ros_actions_pkgdown_branch()`](https://ropenspain.github.io/rostemplate/reference/ros_actions_pkgdown_branch.md),

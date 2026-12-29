@@ -1,6 +1,6 @@
 # Descargas de paquetes de rOpenSpain
 
-*Fecha de actualización: 28 dic 2026*
+*Fecha de actualización: 29 dic 2026*
 
 ## En CRAN
 

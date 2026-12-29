@@ -2,7 +2,7 @@
 
 El flujo de trabajo de GitHub Actions creado ejecuta `R CMD check` para
 tu paquete. La configuración por defecto ejecuta la comprobación el día
-1 de cada mes a las 08:30.
+1 de cada mes a las 08:30 UTC.
 
 ## Uso
 
@@ -18,7 +18,9 @@ ros_actions_check_cron(pkg = ".", overwrite = TRUE)
 
 - overwrite:
 
-  Sobrescribe el flujo de trabajo si ya está instalado.
+  Si es `TRUE`, reemplaza el archivo del flujo de trabajo si ya existe.
+  Incluso si es `FALSE`, la función puede actualizar `.Rbuildignore` y
+  `.github/.gitignore`.
 
 ## Valor
 
@@ -31,8 +33,8 @@ Consulta cómo configurar la ejecución programada en el siguiente enlace:
 
 <https://docs.github.com/en/free-pro-team@latest/actions/reference/events-that-trigger-workflows#schedule>
 
-La configuración por defecto es `"30 08 1 * *"` ("a las 08:30 del día 1
-de cada mes").
+La configuración por defecto es `"30 08 1 * *"` (el día 1 de cada mes a
+las 08:30 UTC).
 
 Usa [crontab.guru](https://crontab.guru/#30_08_1_*_*) para crear tu
 propia configuración cron.
@@ -52,8 +54,8 @@ if (!dir.exists(pkg)) {
 }
 ros_actions_check_cron(pkg)
 #> ✔ Adding "^docs$", "^_pkgdown\\.yml$", "^_pkgdown\\.yaml$", "^\\.github$", and
-#>   "^pkgdown$" to /tmp/RtmptwV3qD/pkgdown-cron/.Rbuildignore.
+#>   "^pkgdown$" to /tmp/Rtmp4o683O/pkgdown-cron/.Rbuildignore.
 #> ✔ Adding "*.html", "R-version", and "depends.Rds" to
-#>   /tmp/RtmptwV3qD/pkgdown-cron/.github/.gitignore.
+#>   /tmp/Rtmp4o683O/pkgdown-cron/.github/.gitignore.
 #> ✔ ¡Proceso completado!
 ```

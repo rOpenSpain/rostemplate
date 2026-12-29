@@ -72,7 +72,9 @@ pkgdown del paquete en la carpeta docs del repositorio."><meta property="og:imag
 
 
 <dt id="arg-overwrite">overwrite<a class="anchor" aria-label="anchor" href="#arg-overwrite"></a></dt>
-<dd><p>Sobrescribe el flujo de trabajo si ya está instalado.</p></dd>
+<dd><p>Si es <code>TRUE</code>, reemplaza el archivo del flujo de trabajo
+si ya existe. Incluso si es <code>FALSE</code>, la función puede actualizar
+<code>.Rbuildignore</code> y <code>.github/.gitignore</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -112,9 +114,9 @@ usa <code><a href="ros_actions_pkgdown_branch.html">ros_actions_pkgdown_branch()
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span><span class="fu">ros_actions_pkgdown_docs</span><span class="op">(</span><span class="va">pkg</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Adding <span style="color: #0000BB;">"^docs$"</span>, <span style="color: #0000BB;">"^_pkgdown\\.yml$"</span>, <span style="color: #0000BB;">"^_pkgdown\\.yaml$"</span>, <span style="color: #0000BB;">"^\\.github$"</span>, and</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span>   <span style="color: #0000BB;">"^pkgdown$"</span> to <span style="color: #0000BB;">/tmp/RtmptwV3qD/pkgdown-docs/.Rbuildignore</span>.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   <span style="color: #0000BB;">"^pkgdown$"</span> to <span style="color: #0000BB;">/tmp/Rtmp4o683O/pkgdown-docs/.Rbuildignore</span>.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Adding <span style="color: #0000BB;">"*.html"</span>, <span style="color: #0000BB;">"R-version"</span>, and <span style="color: #0000BB;">"depends.Rds"</span> to</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span>   <span style="color: #0000BB;">/tmp/RtmptwV3qD/pkgdown-docs/.github/.gitignore</span>.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>   <span style="color: #0000BB;">/tmp/Rtmp4o683O/pkgdown-docs/.github/.gitignore</span>.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> ¡Proceso completado!</span>
 </code></pre></div>
     </div>

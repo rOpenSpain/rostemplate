@@ -65,7 +65,7 @@ de **R Markdown** en **pkgdown**.
 - [Leaflet
   example](https://ropenspain.github.io/rostemplate/articles/test/leaflet.md):
 
-  Check **leaflet** widgets styling inside **pkgdown** articles.
+  Check how **pkgdown** styles **leaflet** widgets in articles.
 
 - [Long table of
   contents](https://ropenspain.github.io/rostemplate/articles/test/long-toc.md):

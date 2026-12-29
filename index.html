@@ -108,7 +108,7 @@
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="at">  </span><span class="fu">package</span><span class="kw">:</span><span class="at"> rostemplate</span></span></code></pre></div>
 </div>
 </div>
-<p>Puedes encontrar información sobre cómo configurar otras opciones en <code>_pkgdown.yml</code> <a href="https://pkgdown.r-lib.org/articles/pkgdown.html" class="external-link">aquí</a>.</p>
+<p>Para conocer otras opciones de <code>_pkgdown.yml</code>, consulta la <a href="https://pkgdown.r-lib.org/articles/pkgdown.html" class="external-link">guía de configuración de <strong>pkgdown</strong></a>.</p>
 <p>Además, es necesario añadir al archivo <code>.Rbuildignore</code> las siguientes líneas:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
@@ -127,13 +127,14 @@
 <div class="section level3">
 <h3 id="con-flujos-de-trabajo-de-github-actions">Con flujos de trabajo de GitHub Actions<a class="anchor" aria-label="anchor" href="#con-flujos-de-trabajo-de-github-actions"></a>
 </h3>
-<p><strong>GitHub Actions</strong> permite automatizar procesos cuando se activa un evento. En este caso se han preparado dos flujos de trabajo que actualizan el sitio <strong>pkgdown</strong> cada vez que se añade un <em>commit</em> al repositorio.</p>
+<p>Los dos flujos de trabajo de <strong>GitHub Actions</strong> se pueden ejecutar manualmente y se activan al enviar etiquetas al repositorio. El flujo de <code>gh-pages</code> también se activa al enviar cambios a las ramas <code>main</code> o <code>master</code>.</p>
 <p>Los flujos de trabajo son archivos con extensión <code>.yaml</code>. El flujo <a href="https://github.com/ropenspain/rostemplate/blob/main/inst/yaml/rostemplate-docs.yaml" class="external-link">rostemplate-docs.yaml</a> crea el sitio <strong>pkgdown</strong> en la carpeta <code>./docs</code>, mientras que <a href="https://github.com/ropenspain/rostemplate/blob/main/inst/yaml/rostemplate-gh-pages.yaml" class="external-link">rostemplate-gh-pages.yaml</a> crea el sitio <strong>pkgdown</strong> en la rama <code>gh-pages</code>.</p>
 <p>Para configurar esta opción, crea la carpeta <code>.github/workflows</code> en el repositorio y copia en ella el flujo de trabajo deseado.</p>
 <div class="section level4">
 <h4 id="alternativa-usando-las-funciones-de-rostemplate">Alternativa usando las funciones de rostemplate<a class="anchor" aria-label="anchor" href="#alternativa-usando-las-funciones-de-rostemplate"></a>
 </h4>
-<p>Aunque el uso del paquete <strong>rostemplate</strong> no es necesario con <strong>GitHub Actions</strong>, se han desarrollado dos funciones que automatizan esta configuración. Estas funciones crean el directorio <code>.github/workflows</code> si no existe y copian los archivos solicitados en la ruta correspondiente. Además, actualizan <code>.Rbuildignore</code> y <code>.github/.gitignore</code> para excluir los archivos generados de la compilación del paquete y del control de versiones:</p>
+<p>También puedes instalar el flujo que prefieras con una de las dos funciones de <strong>rostemplate</strong>. Ambas crean la carpeta <code>.github/workflows</code> si no existe y copian en ella el archivo del flujo de trabajo. Inclúyelo en el <em>commit</em>.</p>
+<p>Las dos funciones actualizan <code>.Rbuildignore</code> para excluir archivos y carpetas de la compilación del paquete. También añaden <code>*.html</code>, <code>R-version</code> y <code>depends.Rds</code> a <code>.github/.gitignore</code>.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Instalación vía r-universe</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
@@ -149,40 +150,39 @@
 <span></span>
 <span><span class="co"># Publicar en la carpeta docs</span></span>
 <span><span class="fu">rostemplate</span><span class="fu">::</span><span class="fu"><a href="reference/ros_actions_pkgdown_docs.html">ros_actions_pkgdown_docs</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>Es posible cambiar el evento que desencadena la actualización del sitio:</p>
+<p>Para cambiar cuándo se actualiza el sitio, sustituye el bloque <code>on</code> por uno de los dos ejemplos siguientes. Ambos omiten la ejecución manual y la activación al enviar etiquetas.</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>rostemplate-gh-pages.yaml</strong></pre>
-<div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># Actualiza en cada commit - por defecto</span></span>
+<div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co"># Actualiza el sitio al enviar cambios a main o master.</span></span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span></span>
 <span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> main</span></span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> master</span></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co"># Actualiza cuando se modifica un archivo específico: _pkgdown.yml</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="at">    </span><span class="fu">paths</span><span class="kw">:</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">'_pkgdown.yml'</span></span></code></pre></div>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> master</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Actualiza el sitio al enviar cambios en _pkgdown.yml.</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="at">    </span><span class="fu">paths</span><span class="kw">:</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">'_pkgdown.yml'</span></span></code></pre></div>
 </div>
 </div>
-<p>Más información sobre cómo adaptar los eventos del flujo de trabajo <a href="https://docs.github.com/es/free-pro-team@latest/actions/reference/events-that-trigger-workflows" class="external-link">aquí</a>.</p>
+<p>Consulta la documentación de GitHub sobre los <a href="https://docs.github.com/es/free-pro-team@latest/actions/reference/events-that-trigger-workflows" class="external-link">eventos que activan los flujos de trabajo</a>.</p>
 </div>
 </div>
 <div class="section level3">
 <h3 id="generación-manual-con-rstudio">Generación manual con RStudio<a class="anchor" aria-label="anchor" href="#generaci%C3%B3n-manual-con-rstudio"></a>
 </h3>
 <p>El sitio estático se puede generar igualmente desde una sesión local en <strong>RStudio</strong>. Para ello, es necesario instalar este paquete:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
 <span>  <span class="st">"rostemplate"</span>,</span>
 <span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://ropenspain.r-universe.dev"</span>, <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Una vez instalado, debes ejecutar este código:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">rostemplate</span><span class="fu">::</span><span class="fu"><a href="reference/ros_build.html">ros_build</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>La función <code><a href="reference/ros_build.html">rostemplate::ros_build()</a></code> envuelve <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code> y pide confirmar la configuración de <code>_pkgdown.yml</code> antes de generar el sitio.</p>
+<p>La función <code><a href="reference/ros_build.html">rostemplate::ros_build()</a></code> crea o actualiza <code>.Rbuildignore</code> antes de pedirte que confirmes la configuración de <code>_pkgdown.yml</code>. Si confirmas, ejecuta <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code> para generar el sitio.</p>
 <p>Una vez generado el sitio, es necesario actualizar el repositorio remoto en <strong>GitHub</strong> mediante un <em>commit</em> y un <em>push</em>.</p>
 </div>
 </div>

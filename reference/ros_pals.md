@@ -20,7 +20,9 @@ ros_metro_madrid_pal(n = 4, alpha = 0.9, rev = FALSE)
 
 - n:
 
-  Número de colores.
+  Número de colores solicitados. Si `n` supera 12,
+  `ros_metro_madrid_pal()` emite una advertencia y devuelve los 12
+  colores disponibles.
 
 - alpha:
 

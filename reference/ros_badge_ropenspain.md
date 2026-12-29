@@ -44,6 +44,6 @@ Recursos de identidad visual:
 
 ``` r
 ros_badge_ropenspain(install = FALSE)
-#> ℹ URL de la insignia:
+#> ℹ Código Markdown de la insignia:
 #> • [![rOS-badge](https://ropenspain.github.io/rostemplate/reference/figures/ropenspain-badge.svg)](https://ropenspain.es/)
 ```

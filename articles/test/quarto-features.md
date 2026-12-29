@@ -120,7 +120,7 @@ Here is a footnote reference[^1] and another.[^2]
 
 This paragraph is not part of the footnote because it is not indented.
 
-Here is an inline note.[^3]
+Here is another numbered footnote.[^3]
 
 ## Equations
 
@@ -224,5 +224,4 @@ Articles* 59 (10): 1-23. <https://doi.org/10.18637/jss.v059.i10>.
     The whole paragraph can be indented, or just the first line. In this
     way, multi-paragraph footnotes work like multi-paragraph list items.
 
-[^3]: Inline notes are easier to write, since you do not have to pick an
-    identifier and move down to type the note.
+[^3]: This note is defined separately from its reference.

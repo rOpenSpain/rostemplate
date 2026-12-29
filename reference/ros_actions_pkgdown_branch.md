@@ -18,7 +18,9 @@ ros_actions_pkgdown_branch(pkg = ".", overwrite = TRUE)
 
 - overwrite:
 
-  Sobrescribe el flujo de trabajo si ya está instalado.
+  Si es `TRUE`, reemplaza el archivo del flujo de trabajo si ya existe.
+  Incluso si es `FALSE`, la función puede actualizar `.Rbuildignore` y
+  `.github/.gitignore`.
 
 ## Valor
 
@@ -58,8 +60,8 @@ if (!dir.exists(pkg)) {
 }
 ros_actions_pkgdown_branch(pkg)
 #> ✔ Adding "^docs$", "^_pkgdown\\.yml$", "^_pkgdown\\.yaml$", "^\\.github$", and
-#>   "^pkgdown$" to /tmp/RtmptwV3qD/pkgdown-branch/.Rbuildignore.
+#>   "^pkgdown$" to /tmp/Rtmp4o683O/pkgdown-branch/.Rbuildignore.
 #> ✔ Adding "*.html", "R-version", and "depends.Rds" to
-#>   /tmp/RtmptwV3qD/pkgdown-branch/.github/.gitignore.
+#>   /tmp/Rtmp4o683O/pkgdown-branch/.github/.gitignore.
 #> ✔ ¡Proceso completado!
 ```

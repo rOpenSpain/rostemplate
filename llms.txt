@@ -28,8 +28,9 @@ template:
   package: rostemplate
 ```
 
-Puedes encontrar información sobre cómo configurar otras opciones en
-`_pkgdown.yml` [aquí](https://pkgdown.r-lib.org/articles/pkgdown.html).
+Para conocer otras opciones de `_pkgdown.yml`, consulta la [guía de
+configuración de
+**pkgdown**](https://pkgdown.r-lib.org/articles/pkgdown.html).
 
 Además, es necesario añadir al archivo `.Rbuildignore` las siguientes
 líneas:
@@ -52,10 +53,10 @@ basados en el paquete de **R** correspondiente.
 
 ### Con flujos de trabajo de GitHub Actions
 
-**GitHub Actions** permite automatizar procesos cuando se activa un
-evento. En este caso se han preparado dos flujos de trabajo que
-actualizan el sitio **pkgdown** cada vez que se añade un *commit* al
-repositorio.
+Los dos flujos de trabajo de **GitHub Actions** se pueden ejecutar
+manualmente y se activan al enviar etiquetas al repositorio. El flujo de
+`gh-pages` también se activa al enviar cambios a las ramas `main` o
+`master`.
 
 Los flujos de trabajo son archivos con extensión `.yaml`. El flujo
 [rostemplate-docs.yaml](https://github.com/ropenspain/rostemplate/blob/main/inst/yaml/rostemplate-docs.yaml)
@@ -68,13 +69,14 @@ repositorio y copia en ella el flujo de trabajo deseado.
 
 #### Alternativa usando las funciones de rostemplate
 
-Aunque el uso del paquete **rostemplate** no es necesario con **GitHub
-Actions**, se han desarrollado dos funciones que automatizan esta
-configuración. Estas funciones crean el directorio `.github/workflows`
-si no existe y copian los archivos solicitados en la ruta
-correspondiente. Además, actualizan `.Rbuildignore` y
-`.github/.gitignore` para excluir los archivos generados de la
-compilación del paquete y del control de versiones:
+También puedes instalar el flujo que prefieras con una de las dos
+funciones de **rostemplate**. Ambas crean la carpeta `.github/workflows`
+si no existe y copian en ella el archivo del flujo de trabajo. Inclúyelo
+en el *commit*.
+
+Las dos funciones actualizan `.Rbuildignore` para excluir archivos y
+carpetas de la compilación del paquete. También añaden `*.html`,
+`R-version` y `depends.Rds` a `.github/.gitignore`.
 
 ``` r
 
@@ -94,27 +96,32 @@ rostemplate::ros_actions_pkgdown_branch()
 rostemplate::ros_actions_pkgdown_docs()
 ```
 
-Es posible cambiar el evento que desencadena la actualización del sitio:
+Para cambiar cuándo se actualiza el sitio, sustituye el bloque `on` por
+uno de los dos ejemplos siguientes. Ambos omiten la ejecución manual y
+la activación al enviar etiquetas.
 
     rostemplate-gh-pages.yaml
 
 ``` yaml
-# Actualiza en cada commit - por defecto
+# Actualiza el sitio al enviar cambios a main o master.
 on:
   push:
     branches:
       - main
       - master
+```
 
-# Actualiza cuando se modifica un archivo específico: _pkgdown.yml
+``` yaml
+# Actualiza el sitio al enviar cambios en _pkgdown.yml.
 on:
   push:
     paths:
       - '_pkgdown.yml'
 ```
 
-Más información sobre cómo adaptar los eventos del flujo de trabajo
-[aquí](https://docs.github.com/es/free-pro-team@latest/actions/reference/events-that-trigger-workflows).
+Consulta la documentación de GitHub sobre los [eventos que activan los
+flujos de
+trabajo](https://docs.github.com/es/free-pro-team@latest/actions/reference/events-that-trigger-workflows).
 
 ### Generación manual con RStudio
 
@@ -138,10 +145,10 @@ rostemplate::ros_build()
 
 La función
 [`rostemplate::ros_build()`](https://ropenspain.github.io/rostemplate/reference/ros_build.md)
-envuelve
+crea o actualiza `.Rbuildignore` antes de pedirte que confirmes la
+configuración de `_pkgdown.yml`. Si confirmas, ejecuta
 [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html)
-y pide confirmar la configuración de `_pkgdown.yml` antes de generar el
-sitio.
+para generar el sitio.
 
 Una vez generado el sitio, es necesario actualizar el repositorio remoto
 en **GitHub** mediante un *commit* y un *push*.
@@ -278,7 +285,7 @@ de **R Markdown** en **pkgdown**.
 - [Leaflet
   example](https://ropenspain.github.io/rostemplate/articles/test/leaflet.md):
 
-  Check **leaflet** widgets styling inside **pkgdown** articles.
+  Check how **pkgdown** styles **leaflet** widgets in articles.
 
 - [Long table of
   contents](https://ropenspain.github.io/rostemplate/articles/test/long-toc.md):
