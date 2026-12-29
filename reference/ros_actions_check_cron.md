@@ -54,8 +54,8 @@ if (!dir.exists(pkg)) {
 }
 ros_actions_check_cron(pkg)
 #> ✔ Adding "^docs$", "^_pkgdown\\.yml$", "^_pkgdown\\.yaml$", "^\\.github$", and
-#>   "^pkgdown$" to /tmp/RtmpBcCSa8/pkgdown-cron/.Rbuildignore.
+#>   "^pkgdown$" to /tmp/RtmpXQ68Ur/pkgdown-cron/.Rbuildignore.
 #> ✔ Adding "*.html", "R-version", and "depends.Rds" to
-#>   /tmp/RtmpBcCSa8/pkgdown-cron/.github/.gitignore.
+#>   /tmp/RtmpXQ68Ur/pkgdown-cron/.github/.gitignore.
 #> ✔ ¡Proceso completado!
 ```
