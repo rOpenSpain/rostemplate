@@ -1,7 +1,7 @@
 ---
-title: "A short page"
+title: "Una página breve"
 description: >
-  Check footer placement on short article pages.
+  Comprueba la posición del pie de página en artículos breves.
 ---
 
-The footer should hug the bottom of the viewport.
+El pie de página debería quedar junto al borde inferior del área visible.

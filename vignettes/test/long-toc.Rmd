@@ -1,7 +1,7 @@
 ---
-title: "Long table of contents"
+title: "Índice extenso"
 description: >
-  Check navigation and layout behavior for long article tables of contents.
+  Comprueba la navegación y el diseño de los artículos con índices extensos.
 ---
 
 ```{r}
@@ -9,11 +9,11 @@ description: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
 
-This vignette has a very long table of contents. You should be able to navigate
-to a heading near the bottom of the page without scrolling all the way down.
+Esta viñeta tiene un índice muy extenso. Deberías poder ir a uno de los últimos
+apartados desde el índice sin tener que desplazarte hasta el final de la página.
 
 ```{r}
 #| echo: false
-h2 <- paste0("## Heading ", t(outer(letters, 1:9, paste0)))
+h2 <- paste0("## Apartado ", t(outer(letters, 1:9, paste0)))
 knitr::asis_output(paste(h2, collapse = "\n\n"))
 ```

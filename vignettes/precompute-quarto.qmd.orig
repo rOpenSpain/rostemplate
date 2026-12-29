@@ -1,9 +1,9 @@
 ---
-title: "Precomputed Quarto vignette"
+title: "Viñeta precalculada de Quarto"
 description: >
-  Check how pkgdown handles a precomputed Quarto vignette.
+  Comprueba cómo procesa pkgdown una viñeta precalculada de Quarto.
 vignette: >
-  %\VignetteIndexEntry{Precomputed Quarto vignette}
+  %\VignetteIndexEntry{Viñeta precalculada de Quarto}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
@@ -11,7 +11,7 @@ vignette: >
 ```{r}
 #| echo: false
 
-# Use an old-style chunk because this file is preprocessed with knitr.
+# Usa la sintaxis clásica porque knitr preprocesa este archivo.
 
 knitr::opts_chunk$set(
   collapse = TRUE,
@@ -25,16 +25,18 @@ knitr::opts_chunk$set(
 )
 ```
 
-This is an example of a precomputed Quarto vignette.
+Este ejemplo muestra una viñeta precalculada de **Quarto**.
 
 ```{r}
 #| label: plot_quarto
-#| fig.cap: Waiting time and eruption duration density.
+#| fig.cap: Densidad conjunta del tiempo de espera y la duración de las erupciones.
 #| fig.alt: >
-#|   Heatmap of Old Faithful eruptions.
-#|   Waiting time between eruptions in minutes is on the horizontal axis and eruption duration in minutes is on the vertical axis.
-#|   Fill color encodes estimated density.
-#|   Two clusters correspond to shorter eruptions after shorter waits and longer eruptions after longer waits.
+#|   Mapa de calor de las erupciones del géiser Old Faithful.
+#|   El eje horizontal muestra el tiempo entre erupciones y el vertical,
+#|   su duración, ambos en minutos.
+#|   El color indica la densidad estimada.
+#|   Se observan dos grupos de erupciones, las breves tras esperas cortas
+#|   y las prolongadas tras esperas largas.
 
 library("ggplot2")
 
@@ -43,7 +45,7 @@ ggplot(faithfuld, aes(waiting, eruptions)) +
 
 ```
 
-The remaining text is filler content used to test long article rendering.
+El texto de relleno permite comprobar cómo se muestran los artículos largos.
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer efficitur massa
 risus, eu tincidunt magna finibus id. Donec quis tincidunt est, sed commodo leo.
@@ -98,7 +100,7 @@ nec vel erat. Duis accumsan felis sit amet purus efficitur, et lobortis urna
 feugiat. Curabitur tincidunt lectus eget enim efficitur, quis accumsan neque
 luctus.
 
-Generated 5 paragraphs, 523 words, 3547 bytes of Lorem ipsum dolor sit amet,
+Lorem ipsum dolor sit amet,
 consectetur adipiscing elit. Integer efficitur massa risus, eu tincidunt magna
 finibus id. Donec quis tincidunt est, sed commodo leo. Donec nec varius lacus.
 Mauris tempor nisi ipsum, id tincidunt ipsum porta vel. Sed blandit est sit amet
@@ -152,5 +154,4 @@ nec vel erat. Duis accumsan felis sit amet purus efficitur, et lobortis urna
 feugiat. Curabitur tincidunt lectus eget enim efficitur, quis accumsan neque
 luctus.
 
-**Generated 5 paragraphs, 523 words, 3547 bytes of [Lorem
-Ipsum](https://www.lipsum.com/)**.
+**Texto de relleno generado con [Lorem Ipsum](https://www.lipsum.com/)**.

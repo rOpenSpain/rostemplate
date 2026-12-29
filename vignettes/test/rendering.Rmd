@@ -1,10 +1,10 @@
 ---
-title: "Output rendering"
+title: "Presentación de resultados"
 description: >
-  Check rendered output blocks, metadata display and article layout.
-subtitle: "Subtitle is skipped from the table of contents"
-author: "Author is skipped from the table of contents"
-date: "Date is skipped from the table of contents"
+  Comprueba los bloques de resultados, los metadatos y el diseño del artículo.
+subtitle: "El subtítulo se omite en el índice"
+author: "El autor se omite en el índice"
+date: "La fecha se omite en el índice"
 ---
 
 ```{r}
@@ -12,49 +12,49 @@ date: "Date is skipped from the table of contents"
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
 
-This vignette tests **pkgdown** output rendering for several use cases.
+Esta viñeta muestra cómo presenta **pkgdown** distintos tipos de resultados.
 
-## Footnotes
+## Notas al pie
 
-This paragraph checks footnote rendering.[^1]
+Este párrafo muestra una referencia a una nota al pie.[^1]
 
-[^1]: Including **footnotes**.
+[^1]: Ejemplo de **nota al pie**.
 
-## Figures
+## Figuras
 
 ```{r}
 #| fig.alt: >
-#|   Scatter chart of values 1 through 10 against their index. Both axes
-#|   range from 1 to 10, with points on a straight ascending diagonal.
+#|   Diagrama de dispersión de los valores del 1 al 10 frente a su índice.
+#|   Ambos ejes van de 1 a 10. Los puntos forman una diagonal ascendente.
 plot(1:10)
 ```
 
-## External files
+## Archivos externos
 
 ```{r}
 x <- readLines("test.txt")
 x
 ```
 
-![bacon](bacon.jpg)
+![Beicon](bacon.jpg)
 
-## Details tag
+## Etiqueta `details`
 
-<details>This should only be shown when required</details>
+<details>Este texto solo aparece al desplegar el bloque.</details>
 
 <details>
 
-<summary>Multiple paragraphs</summary>
+<summary>Varios párrafos</summary>
 
-First paragraph.
+Primer párrafo.
 
-Second paragraph.
+Segundo párrafo.
 
 </details>
 
 <details>
 
-<summary>Some R code</summary>
+<summary>Código de R</summary>
 
 ```{r}
 1 + 2
@@ -62,44 +62,44 @@ Second paragraph.
 
 </details>
 
-## Tables
+## Tablas
 
 | col 1 | col 2 | col 3 | col 4 |
 |:---|:---|:--:|:--:|
-| Brightness | Total brightness, total reflectance, spectral intensity | $$y = x^2$$ | test |
+| Brillo | Brillo total, reflectancia total, intensidad espectral | $$y = x^2$$ | prueba |
 
-## Math
+## Fórmulas
 
 $$f(x) = \dfrac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu^2)}{2\sigma^2}}$$
 
-Inline equations: $y=x^2$.
+Ecuaciones en línea: $y=x^2$.
 
-## Search
+## Búsqueda
 
-<mark>This text should be</mark> marked as highlighted by search.
+La búsqueda debería resaltar <mark>este texto</mark>.
 
 ::: mark
-This text too.
+Este texto también.
 :::
 
-## Buttons
+## Botones
 
 ::: {.d-grid .gap-2 .col-6 .mx-auto}
 ```{=html}
-<button type="button" class="btn btn-primary btn-lg">Primary</button>
-<button type="button" class="btn btn-secondary btn-lg">Secondary</button>
-<button type="button" class="btn btn-success btn-lg">Success</button>
-<button type="button" class="btn btn-danger btn-lg">Danger</button>
-<button type="button" class="btn btn-warning btn-lg">Warning</button>
-<button type="button" class="btn btn-info btn-lg">Info</button>
-<button type="button" class="btn btn-light btn-lg">Light</button>
-<button type="button" class="btn btn-dark btn-lg">Dark</button>
+<button type="button" class="btn btn-primary btn-lg">Principal</button>
+<button type="button" class="btn btn-secondary btn-lg">Secundario</button>
+<button type="button" class="btn btn-success btn-lg">Éxito</button>
+<button type="button" class="btn btn-danger btn-lg">Peligro</button>
+<button type="button" class="btn btn-warning btn-lg">Advertencia</button>
+<button type="button" class="btn btn-info btn-lg">Información</button>
+<button type="button" class="btn btn-light btn-lg">Claro</button>
+<button type="button" class="btn btn-dark btn-lg">Oscuro</button>
 ```
 :::
 
-## Code
+## Código
 
-### Line width
+### Ancho de línea
 
 ```{r}
 positions <- seq_len(getOption("width"))
@@ -113,21 +113,21 @@ cat(rep("x ", 100), sep = "")
 cat(rep("xy", 100), sep = "")
 ```
 
-### Should be highlighted
+### Código con resaltado
 
-Valid **R** code in `\preformatted{}`:
+Código válido de **R** en `\preformatted{}`:
 
 ```         
 mean(a + 1)
 ```
 
-**R** code in `R` block:
+Código de **R** en un bloque `R`:
 
 ``` r
 mean(a + 1)
 ```
 
-**R** code in `r` block:
+Código de **R** en un bloque `r`:
 
 ``` r
 mean(a + 1)
@@ -139,67 +139,67 @@ YAML
 yaml: [a, 1]
 ```
 
-### Shouldn't be highlighted
+### Código sin resaltado
 
-Non-**R** code in `\preformatted{}`:
+Código de otro lenguaje en `\preformatted{}`:
 
 ```         
 yaml: [a, b, c]
 ```
 
-### `pre` blocks
+### Bloques `pre`
 
-Testing margins and copy buttons on small screens.
+Prueba de los márgenes y los botones de copia en pantallas pequeñas.
 
 ``` r
-txt <- "Not wrapped; check the copy button behavior."
+txt <- "Sin contenedor. Comprueba el botón de copia."
 ```
 
 <section>
 
-Wrapped in a `<section>` (e.g., `section > div > pre`).
+Dentro de un elemento `<section>` (por ejemplo, `section > div > pre`).
 
 ``` r
-txt <- "Wrapped in section"
+txt <- "Dentro de section"
 ```
 
 </section>
 
-> This is a blockquote with enough text to test the width of the code block and
-> verify whether it aligns with the paragraph width.
+> Esta cita contiene suficiente texto para comprobar si el ancho del bloque de
+> código coincide con el del párrafo.
 >
 > ``` r
-> txt <- "Wrapped in blockquote; margins are preserved."
+> txt <- "Dentro de blockquote. Se conservan los márgenes."
 > ```
 >
-> Continue…
+> Continuación…
 
--   This list item includes enough text to test the width of the code block and
-    check whether it matches the paragraph width.
+-   Este elemento de la lista contiene suficiente texto para comprobar si el
+    ancho del bloque de código coincide con el del párrafo.
 
     ``` r
-    txt <- "Wrapped in li; margins are preserved."
+    txt <- "Dentro de li. Se conservan los márgenes."
     ```
 
--   Another bullet.
+-   Otro elemento.
 
-    1.  Nested list.
+    1.  Lista anidada.
 
-    2.  Second-level item with enough text to test the width of the code block
-        and confirm alignment with the paragraph.
+    2.  Elemento de segundo nivel con suficiente texto para comprobar el ancho
+        del bloque de código y su alineación con el párrafo.
 
         ``` r
-        txt <- "Wrapped in li; margins are preserved."
+        txt <- "Dentro de li. Se conservan los márgenes."
         ```
 
-    3.  Nested list continues.
+    3.  Continuación de la lista anidada.
 
 <details>
 
-<summary>`<pre>` block inside a `<details>` element.</summary>
+<summary>Bloque `<pre>` dentro de un elemento `<details>`.</summary>
 
 ``` r
-txt <- "Wrapped in details"
+txt <- "Dentro de details"
 ```
 
 </details>
@@ -207,111 +207,111 @@ txt <- "Wrapped in details"
 ### Crayon
 
 ```{r}
-cat(cli::col_red("This is red"), "\n")
-cat(cli::col_blue("This is blue\n"), "\n")
+cat(cli::col_red("Texto en rojo"), "\n")
+cat(cli::col_blue("Texto en azul\n"), "\n")
 
-message(cli::col_green("This is green"))
+message(cli::col_green("Texto en verde"))
 
-warning(cli::style_bold("This is bold"))
+warning(cli::style_bold("Texto en negrita"))
 ```
 
-Some text.
+Un poco de texto.
 
 ```{r}
 #| error: TRUE
-stop(cli::style_italic("This is italic"), call. = FALSE)
+stop(cli::style_italic("Texto en cursiva"), call. = FALSE)
 ```
 
-Some more text.
+Algo más de texto.
 
-## Quoted text
+## Citas textuales
 
-> Single-line quote about something miscellaneous.
+> Ejemplo de cita de una sola línea.
 
 <figure>
 
-> A **Bootstrap** 5 blockquote with footer.
+> Una cita en bloque con pie de **Bootstrap** 5.
 
 ```{=html}
-<figcaption class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite>
+<figcaption class="blockquote-footer">Alguien famoso en <cite title="Título de la fuente">Título de la fuente</cite>
 </figcaption>
 ```
 
 </figure>
 
-| Flush
-|  1 space indent
-|   2 space indent
-|    3 space indent
+| Sin sangría
+|  Sangría de un espacio
+|   Sangría de dos espacios
+|    Sangría de tres espacios
 
-## This section is unnumbered {.unnumbered}
+## Sección sin numerar {.unnumbered}
 
-There should be no bug here.
+Esta sección debería mostrarse sin errores.
 
-## Tabsets
+## Grupos de pestañas
 
-### Tabset with pills {.tabset .tabset-pills}
+### Pestañas con botones redondeados {.tabset .tabset-pills}
 
-#### Tab 1
+#### Pestaña 1
 
-Tab content.
+Contenido de la pestaña.
 
 ``` r
 1 + 1
 ```
 
-The heading below should be "cool".
+El siguiente encabezado debería decir «Genial».
 
-##### cool
+##### Genial
 
-More tab content.
+Más contenido de la pestaña.
 
-#### Tab 2
+#### Pestaña 2
 
-More tab content.
+Más contenido de la pestaña.
 
-### Tabset without pills {.tabset}
+### Pestañas sin botones redondeados {.tabset}
 
-#### Tab 1
+#### Pestaña 1
 
-More tab content.
+Más contenido de la pestaña.
 
 ```{r}
 #| fig.alt: >
-#|   Scatter chart of values 1 through 42 against their index. Both axes
-#|   range from 1 to 42, with points on a straight ascending diagonal.
+#|   Diagrama de dispersión de los valores del 1 al 42 frente a su índice.
+#|   Ambos ejes van de 1 a 42. Los puntos forman una diagonal ascendente.
 plot(1:42)
 ```
 
-#### Tab 2 {.active}
+#### Pestaña 2 {.active}
 
-This tab should be active.
+Esta pestaña debería estar activa.
 
-### Fading tabset {.tabset .tabset-fade}
+### Pestañas con transición gradual {.tabset .tabset-fade}
 
-#### English
+#### Inglés
 
 Hello!
 
-#### French
+#### Francés
 
 Bonjour!
 
-#### German
+#### Alemán
 
 Guten Tag.
 
-## Deep headings
+## Encabezados anidados
 
-### Heading 3
+### Encabezado de nivel 3
 
-#### Heading 4
+#### Encabezado de nivel 4
 
-##### Heading 5
+##### Encabezado de nivel 5
 
-## Very long words
+## Palabras muy largas
 
-This word should be broken across multiple lines on mobile, rather than making
-the page scroll horizontally:
+En el móvil, esta palabra debería dividirse en varias líneas para evitar el
+desplazamiento horizontal.
 
-Ccccccccccccaaaaaaaaaaaaaaatttttttttttttttttssssssssssssssss
+Ggggggggggggaaaaaaaaaaaaaaatttttttttttttoooooooooosssssssssss

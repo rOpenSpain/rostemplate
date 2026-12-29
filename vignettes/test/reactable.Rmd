@@ -1,7 +1,7 @@
 ---
-title: "Reactable example"
+title: "Ejemplo de reactable"
 description: >
-  Check reactable widgets and table styling inside pkgdown articles.
+  Comprueba el aspecto de las tablas interactivas de reactable en pkgdown.
 ---
 
 ```{r}
@@ -35,10 +35,14 @@ reactable(
   paginationType = "jump",
   elementId = "cars",
   columns = list(
+    Model = colDef(name = "Modelo"),
+    Type = colDef(name = "Tipo"),
+    AirBags = colDef(name = "Airbags"),
+    Price = colDef(name = "Precio"),
     Manufacturer = colDef(
       sticky = "left",
       rowHeader = TRUE,
-      name = "",
+      name = "Fabricante",
       cell = function(value) {
         htmltools::strong(value)
       }

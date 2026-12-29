@@ -1,7 +1,7 @@
 ---
-title: "HTML widgets"
+title: "Widgets HTML"
 description: >
-  Check HTML widget rendering and layout inside pkgdown articles.
+  Comprueba el aspecto y la disposición de los widgets HTML en pkgdown.
 ---
 
 ```{r}
@@ -14,7 +14,7 @@ knitr::opts_chunk$set(
 
 ## Widgets
 
-Test spacing above the widget.
+Comprueba el espacio sobre el widget.
 
 ```{r}
 #| echo: false
@@ -26,4 +26,4 @@ writeLines(letters[-(10:11)], path2)
 diffviewer::visual_diff(path1, path2)
 ```
 
-Test spacing below the widget.
+Comprueba el espacio bajo el widget.

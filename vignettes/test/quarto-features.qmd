@@ -1,8 +1,8 @@
 ---
-title: Quarto features
+title: Funciones de Quarto
 description: >
-  Check Quarto-specific article features such as citations and shortcodes.
-subtitle: Using this for shortcodes
+  Comprueba las citas y los códigos abreviados de Quarto en los artículos.
+subtitle: Ejemplo de códigos abreviados
 output: html
 knitr:
   opts_chunk:
@@ -11,11 +11,11 @@ knitr:
 bibliography: jss.bib
 ---
 
-## Citations
+## Citas
 
--   Citation: @JSSv059i10
+-   Cita: @JSSv059i10
 
-## Code annotations
+## Anotaciones de código
 
 ``` r
 library(tidyverse)
@@ -27,10 +27,10 @@ penguins |>                                      # <1>
   )                                              # <2>
 ```
 
-1.  Start with `penguins`.
-2.  Add columns for the bill ratio and bill area.
+1.  Parte del conjunto de datos `penguins`.
+2.  Añade columnas con el cociente y el producto de las medidas del pico.
 
-## Code filename
+## Nombre del archivo de código
 
 ``` {.python filename="matplotlib.py"}
 import matplotlib.pyplot as plt
@@ -38,18 +38,18 @@ plt.plot([1,23,2,4])
 plt.show()
 ```
 
-## Callout blocks
+## Recuadros
 
 ```{=html}
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container"><i class="callout-icon"></i></div>
-<div class="callout-title-container flex-fill">Note</div>
+<div class="callout-title-container flex-fill">Nota</div>
 </div>
 <div class="callout-body-container callout-body">
 ```
 
-Callout types include `note`, `tip`, `warning`, `caution` and `important`.
+Los tipos de recuadro incluyen `note`, `tip`, `warning`, `caution` e `important`.
 
 ```{=html}
 </div>
@@ -60,13 +60,12 @@ Callout types include `note`, `tip`, `warning`, `caution` and `important`.
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container"><i class="callout-icon"></i></div>
-<div class="callout-title-container flex-fill">Warning</div>
+<div class="callout-title-container flex-fill">Advertencia</div>
 </div>
 <div class="callout-body-container callout-body">
 ```
 
-Callouts provide a simple way to attract attention, for example, to this
-warning.
+Los recuadros permiten destacar información, como esta advertencia.
 
 ```{=html}
 </div>
@@ -77,13 +76,13 @@ warning.
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container"><i class="callout-icon"></i></div>
-<div class="callout-title-container flex-fill">Important</div>
+<div class="callout-title-container flex-fill">Importante</div>
 </div>
 <div class="callout-body-container callout-body">
 ```
 
-The default callout heading matches the type: Note, Warning, Important, Tip
-or Caution.
+Por defecto, el título indica el tipo de recuadro (nota, advertencia,
+importante, consejo o precaución).
 
 ```{=html}
 </div>
@@ -94,13 +93,12 @@ or Caution.
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container"><i class="callout-icon"></i></div>
-<div class="callout-title-container flex-fill">Tip With Title</div>
+<div class="callout-title-container flex-fill">Consejo con título</div>
 </div>
 <div class="callout-body-container callout-body">
 ```
 
-This is an example of a callout with a title. Providing a callout heading is
-optional.
+Este recuadro tiene un título personalizado. El título es opcional.
 
 ```{=html}
 </div>
@@ -111,12 +109,12 @@ optional.
 <div class="callout callout-style-default callout-caution callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container"><i class="callout-icon"></i></div>
-<div class="callout-title-container flex-fill">Caution</div>
+<div class="callout-title-container flex-fill">Precaución</div>
 </div>
 <div class="callout-body-container callout-body">
 ```
 
-This is an example of a caution.
+Este ejemplo muestra un aviso de precaución.
 
 ```{=html}
 </div>
@@ -127,12 +125,12 @@ This is an example of a caution.
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container"><i class="callout-icon"></i></div>
-<div class="callout-title-container flex-fill">Simple</div>
+<div class="callout-title-container flex-fill">Sencillo</div>
 </div>
 <div class="callout-body-container callout-body">
 ```
 
-A simple callout.
+Un recuadro sencillo.
 
 ```{=html}
 </div>
@@ -143,29 +141,29 @@ A simple callout.
 <div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container"><i class="callout-icon no-icon"></i></div>
-<div class="callout-title-container flex-fill"><span class="screen-reader-only">Note</span>No Icon</div>
+<div class="callout-title-container flex-fill"><span class="screen-reader-only">Nota</span>Sin icono</div>
 </div>
 <div class="callout-body-container callout-body">
 ```
 
-No icon.
+Sin icono.
 
 ```{=html}
 </div>
 </div>
 ```
 
-## Diagrams
+## Diagramas
 
 ```{mermaid}
 flowchart LR
-  A[Hard edge] --> B(Round edge)
-  B --> C{Decision}
-  C --> D[Result one]
-  C --> E[Result two]
+  A[Esquinas rectas] --> B(Esquinas redondeadas)
+  B --> C{Decisión}
+  C --> D[Primer resultado]
+  C --> E[Segundo resultado]
 ```
 
-## HTML widgets
+## Widgets HTML
 
 ```{r}
 #| echo: false
@@ -178,146 +176,147 @@ writeLines(letters[-(10:11)], path2)
 diffviewer::visual_diff(path1, path2)
 ```
 
-## Keyboard
+## Teclado
 
--   Keyboard shortcut: {{< kbd Shift-Ctrl-P >}}
+-   Atajo de teclado: {{< kbd Shift-Ctrl-P >}}
 
-## Lists
+## Listas
 
--   Item 2
+-   Elemento 2
 
-    Continued (indent 4 spaces)
+    Continuación (sangría de cuatro espacios)
 
-Another example.
+Otro ejemplo.
 
-1.  Ordered list
+1.  Lista numerada
 
-2.  Item 2
+2.  Elemento 2
 
     ``` python
-    print("Hello, World!")
+    print("¡Hola, mundo!")
     ```
 
-    A.  Sub-sub-item 1
+    A.  Elemento 1 del tercer nivel
 
-A task list.
+Una lista de tareas.
 
--   [ ] Task 1
--   [x] Task 2
+-   [ ] Tarea 1
+-   [x] Tarea 2
 
-A definition.
+Una definición.
 
-term
+Término
 
-:   definition
+:   Definición
 
-## Footnotes
+## Notas al pie
 
-Here is a footnote reference[^1] and another.[^2]
+Aquí hay una referencia a una nota al pie[^1] y otra.[^2]
 
-[^1]: Here is the footnote.
+[^1]: Esta es la nota al pie.
 
-[^2]: Here's one with multiple blocks.
+[^2]: Esta nota contiene varios bloques.
 
-    Subsequent paragraphs are indented to show that they belong to the previous
-    footnote.
+    La sangría indica que los párrafos siguientes forman parte de la misma
+    nota al pie.
 
     ```         
     { some.code }
     ```
 
-    The whole paragraph can be indented, or just the first line. In this way,
-    multi-paragraph footnotes work like multi-paragraph list items.
+    Puedes aplicar la sangría a todo el párrafo o solo a la primera línea.
+    Las notas con varios párrafos funcionan igual que los elementos de una
+    lista con varios párrafos.
 
-This paragraph is not part of the footnote because it is not indented.
+Este párrafo queda fuera de la nota porque no tiene sangría.
 
-Here is another numbered footnote.[^3]
+Aquí hay otra nota numerada.[^3]
 
-[^3]: This note is defined separately from its reference.
+[^3]: Esta nota se define por separado de su referencia.
 
-## Equations
+## Ecuaciones
 
-Inline math: $E = mc^{2}$.
+Fórmula en línea: $E = mc^{2}$.
 
-Display math:
+Fórmula en un bloque:
 
 $$E = mc^{2}$$
 
-## Other blocks
+## Otros bloques
 
-| Line Block
-|   Spaces and newlines
-|   are preserved
+| Bloque de líneas
+|   Se conservan los espacios
+|   y los saltos de línea
 
-[This text is smallcaps]{.smallcaps}
+[Texto en versalitas]{.smallcaps}
 
-[This text is underlined]{.underline}
+[Texto subrayado]{.underline}
 
-[This text is highlighted]{.mark}
+[Texto resaltado]{.mark}
 
-En dash: --
+Semirraya: --
 
-Em dash: ---
+Raya: ---
 
-## Shortcodes
+## Códigos abreviados
 
-The subtitle of this document is as follows: {{< meta subtitle >}}
+Subtítulo del documento: {{< meta subtitle >}}
 
 {{< placeholder 400 200 >}}
 
 {{< lipsum 1 >}}
 
-### A section
+### Una sección
 
-Here we define a plot.
+Aquí definimos un gráfico.
 
 ::: {#a-plot}
 ```{r}
 #| echo: false
 #| label: a-cell
 #| fig-alt: >
-#|   Scatter chart of values 1 through 3 against their index. Both axes
-#|   range from 1 to 3, with points on a straight ascending diagonal.
+#|   Diagrama de dispersión de los valores del 1 al 3 frente a su índice.
+#|   Ambos ejes van de 1 a 3. Los puntos forman una diagonal ascendente.
 
 plot(c(1, 2, 3))
 ```
 :::
 
-#### Note the following plot
+#### Observa el siguiente gráfico
 
 {{< contents a-plot >}}
 
-### Another example
+### Otro ejemplo
 
-We will define some values here. [`{r} "some code"`]{#a-span}
+Aquí definimos un valor. [`{r} "un ejemplo"`]{#a-span}
 
-The output of that inline code cell is {{< contents a-span >}}.
+El resultado de esa celda de código en línea es {{< contents a-span >}}.
 
-## Figures
+## Figuras
 
 :::: {#fig-puppies layout="[[50,50], [100]]"}
-![A sketch of a pit bull puppy](pitbull.jpg){#fig-pitbull}
+![Boceto de un cachorro de pitbull](pitbull.jpg){#fig-pitbull}
 
-![A sketch of a shar-pei puppy](shar-pei.jpg){#fig-shar-pei}
+![Boceto de un cachorro de shar pei](shar-pei.jpg){#fig-shar-pei}
 
 ::: {#fig-placeholder}
 {{< placeholder 1000 200>}}
 
-This is a placeholder.
+Esta imagen es un marcador de posición.
 :::
 
-Cute puppies (@fig-pitbull and @fig-shar-pei) and a placeholder
+Dos cachorros (@fig-pitbull y @fig-shar-pei) y un marcador de posición
 (@fig-placeholder).
 ::::
 
-## Video
+## Vídeo
 
 ::: {#fig-cern}
 {{< video https://www.youtube.com/embed/wo9vZccmqwc >}}
 
-The video "CERN: The Journey of Discovery".
+El vídeo "CERN: The Journey of Discovery".
 :::
 
-See @fig-cern.
+Consulta la @fig-cern.
 
-## References
+## Referencias

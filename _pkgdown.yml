@@ -62,9 +62,9 @@ articles:
   contents:
   - articles/descargas
 
-- title: Ejemplos precomputados
+- title: Ejemplos precalculados
   desc: >
-    Artículos de ejemplo para comprobar viñetas precomputadas en **R Markdown**
+    Comprueba cómo se muestran las viñetas precalculadas de **R Markdown**
     y **Quarto**.
   contents:
   - precompute
@@ -80,7 +80,7 @@ articles:
 - title: Pruebas de renderizado
   desc: >
     Comprueba bloques de código, figuras, tablas, widgets y otros elementos
-    de **R Markdown** en **pkgdown**.
+    de **R Markdown** y **Quarto** en **pkgdown**.
   contents:
   - starts_with("test/")
   - -starts_with("test/quarto-")

@@ -72,7 +72,7 @@ mypaks <- mypaks |>
   unlist() |>
   unique()
 
-# Packages in CRAN
+# Paquetes en CRAN
 mypaks <- mypaks[mypaks %in% crandb]
 
 dwn <- lapply(mypaks, cranlogs::cran_downloads, from = "2016-01-01")
@@ -80,7 +80,7 @@ dwn <- dwn |>
   bind_rows() |>
   as_tibble()
 
-# First date on CRAN
+# Fecha de publicación inicial en CRAN
 
 first_date_on_cran <- function(pkg) {
   all <- pkgsearch::cran_package_history(pkg)
@@ -114,7 +114,7 @@ dwn <- dwn |>
   tidyr::replace_na(list(count = 0)) |>
   filter(date < Sys.Date())
 
-# By month
+# Agrupa por mes.
 library(lubridate)
 
 
@@ -124,7 +124,7 @@ dwn_m <- dwn |>
   summarise(downloads = sum(count))
 
 
-# factors by avg. monthly downloads
+# Ordena los niveles por la media mensual de descargas.
 fact <- dwn_m |>
   group_by(package) |>
   summarise(precedence = mean(downloads, na.rm = TRUE)) |>
@@ -174,7 +174,7 @@ ggplot(dwn_m, aes(x = m)) +
 #|   representa las semanas y el vertical el número de descargas, con una
 #|   escala propia para cada panel. El área verde muestra las descargas y
 #|   la curva violeta resume su tendencia.
-# Exclude the current week.
+# Excluye la semana en curso.
 thisw <- lubridate::ceiling_date(Sys.Date(), "week", week_start = 1)
 
 dwn_w <- dwn |>
@@ -307,7 +307,7 @@ reactable(
   columns = list(
     paquete = colDef(
       cell = function(value) {
-        # Render as a link
+        # Muestra el valor como enlace.
         url <- paste0("https://CRAN.R-project.org/package=", value)
         badge <- paste0("https://badges.cranchecks.info/worst/", value, ".svg")
         link <- htmltools::a(href = url, target = "_blank", as.character(value))
@@ -403,7 +403,7 @@ reactable(
   columns = list(
     paquete = colDef(
       cell = function(value) {
-        # Render as a link
+        # Muestra el valor como enlace.
         url <- paste0("https://CRAN.R-project.org/package=", value)
         link <- htmltools::a(href = url, target = "_blank", as.character(value))
         div(link, style = list(fontWeight = "bold"))

@@ -1,7 +1,7 @@
 ---
-title: "ggplot2 example"
+title: "Ejemplo de ggplot2"
 description: >
-  Check how pkgdown renders ggplot2 figures in article pages.
+  Comprueba cómo muestra pkgdown los gráficos de ggplot2 en los artículos.
 ---
 
 ```{r}
@@ -13,19 +13,19 @@ knitr::opts_chunk$set(
 )
 ```
 
-Example of a **ggplot2** image.
+Ejemplo de un gráfico creado con **ggplot2**.
 
 ```{r}
 #| label: setup
 #| fig.alt: >
-#|   Bar chart of vehicle counts by class in the mpg dataset. Vehicle class
-#|   is on the horizontal axis and count is on the vertical axis. SUVs are
-#|   the most common class and two-seaters are the least common.
-#| fig.cap: A ggplot2 image
+#|   Gráfico de barras del conjunto de datos mpg. El eje horizontal indica
+#|   la clase de vehículo y el vertical, el número de vehículos. Los SUV
+#|   son los más frecuentes y los biplazas, los menos frecuentes.
+#| fig.cap: Número de vehículos por clase.
 library(ggplot2)
 
-# Count rows or sums of weights.
+# Cuenta las filas o suma los pesos.
 g <- ggplot(mpg, aes(class))
-# Number of cars in each class.
+# Número de vehículos de cada clase.
 g + geom_bar()
 ```
