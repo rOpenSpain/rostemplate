@@ -1,19 +1,20 @@
-# Quarto vignettes
+# Viñetas de Quarto
 
-**pkgdown** uses **Quarto** only to generate HTML and then supplies its
-own CSS and JavaScript. When **Quarto** introduces new features,
-**pkgdown** may lag behind in supporting them. If you try something that
-does not work and is not mentioned explicitly below, please [file an
-issue](https://github.com/r-lib/pkgdown/issues) so we can look into it.
+**pkgdown** usa **Quarto** para generar el HTML y luego aplica sus
+propios estilos CSS y scripts de JavaScript. **pkgdown** puede tardar en
+incorporar las novedades de **Quarto**. Si encuentras algún problema que
+no se mencione aquí, [abre una
+incidencia](https://github.com/r-lib/pkgdown/issues) para que el equipo
+pueda revisarlo.
 
-## Operation
+## Funcionamiento
 
-**pkgdown** turns your articles directory into a **Quarto** project by
-temporarily adding a `_quarto.yml` file to that directory. You can also
-add your own to control options for all **Quarto** articles. If you do
-so and have a mix of `.qmd` and `.Rmd` files, you need to include the
-following YAML so that **R Markdown** can continue to handle the `.Rmd`
-files:
+**pkgdown** convierte la carpeta de artículos en un proyecto de
+**Quarto** al añadir temporalmente un archivo `_quarto.yml`. Puedes
+crear tu propio archivo para configurar todos los artículos de
+**Quarto**. Si la carpeta contiene archivos `.qmd` y `.Rmd`, incluye
+este bloque YAML para que **R Markdown** siga procesando los archivos
+`.Rmd`.
 
 ``` yaml
 project:
@@ -22,44 +23,45 @@ project:
 
 ### GitHub Actions
 
-The `setup-r-dependencies` action will
-[automatically](https://github.com/r-lib/actions/tree/v2-branch/setup-r-dependencies#usage)
-install **Quarto** in **GitHub Actions** if a `.qmd` file is present in
-your repository (see the `install-quarto` parameter for more details).
+La acción `setup-r-dependencies` instala **Quarto**
+[automáticamente](https://github.com/r-lib/actions/tree/v2-branch/setup-r-dependencies#usage)
+en **GitHub Actions** si el repositorio contiene algún archivo `.qmd`.
+Consulta el parámetro `install-quarto` para obtener más información.
 
-## Limitations
+## Limitaciones
 
-- Callouts are not currently supported
+- Los recuadros del artículo «Funciones de Quarto» usan HTML explícito.
+  Consulta la incidencia sobre los recuadros nativos de **Quarto**
   (<https://github.com/quarto-dev/quarto-cli/issues/9963>).
 
-- **pkgdown** assumes that you are using [**Quarto** vignette
-  style](https://quarto-dev.github.io/quarto-r/articles/hello.html), or
-  more generally an HTML format with
+- **pkgdown** espera que uses el [formato de viñeta de
+  **Quarto**](https://quarto-dev.github.io/quarto-r/articles/hello.html)
+  o un formato HTML con
   [`minimal: true`](https://quarto.org/docs/output-formats/html-basics.html#minimal-html).
-  Specifically, only HTML vignettes are currently supported.
+  Solo se admiten viñetas HTML.
 
-- You cannot customize **Mermaid** styles with **Quarto** **Mermaid**
-  themes. If you want to change the colors, provide your own custom CSS
-  as shown in the [**Quarto**
-  documentation](https://quarto.org/docs/authoring/diagrams.html#customizing-mermaid).
+- Para cambiar los colores de los diagramas de **Mermaid**, usa CSS
+  propio en lugar de los temas de **Mermaid** de **Quarto**. Consulta la
+  [documentación de
+  **Quarto**](https://quarto.org/docs/authoring/diagrams.html#customizing-mermaid).
 
-- **pkgdown** passes the `lang` setting on to **Quarto**, but the set of
-  available languages is not perfectly matched. Learn how to supply your
-  own translations in the [Quarto
-  documentation](https://quarto.org/docs/authoring/language.html).
+- **pkgdown** transmite el valor de `lang` a **Quarto**, aunque los
+  idiomas disponibles no coinciden del todo. Para añadir tus propias
+  traducciones, consulta la [documentación de
+  **Quarto**](https://quarto.org/docs/authoring/language.html).
 
-## Supported features
+## Funciones compatibles
 
-The following sections demonstrate useful **Quarto** features so that we
-can make sure they work.
+Los siguientes ejemplos permiten comprobar varias funciones de
+**Quarto**.
 
-### Inline formatting
+### Formato en línea
 
-- SMALL CAPS
+- VERSALITAS
 
-- Here is a footnote reference[^1]
+- Esta es una referencia a una nota al pie.[^1]
 
-### Code
+### Código
 
 ``` r
 
@@ -71,55 +73,55 @@ can make sure they work.
 plot(1:3)
 ```
 
-![Scatter chart of values 1 through 3 against their index. Both axes
-range from 1 to 3, with points on a straight ascending
-diagonal.](test-quarto_files/figure-html/unnamed-chunk-1-1.png)
+![Diagrama de dispersión de los valores del 1 al 3 frente a su índice.
+Ambos ejes van de 1 a 3. Los puntos forman una diagonal
+ascendente.](test-quarto_files/figure-html/unnamed-chunk-1-1.png)
 
-### Figures
+### Figuras
 
 ![](pitbull.jpg)
 
-\(a\) A sketch of a pit bull puppy
+\(a\) Boceto de un cachorro de pitbull
 
 ![](shar-pei.jpg)
 
-\(b\) A sketch of a shar-pei puppy
+\(b\) Boceto de un cachorro de shar pei
 
-Figura 1: Cute puppies
+Figura 1: Dos cachorros
 
-### Equations
+### Ecuaciones
 
 \frac{\partial \mathrm C}{ \partial \mathrm t } + \frac{1}{2}\sigma^{2}
 \mathrm S^{2} \frac{\partial^{2} \mathrm C}{\partial \mathrm C^2} +
 \mathrm r \mathrm S \frac{\partial \mathrm C}{\partial \mathrm S}\\ =
 \mathrm r \mathrm C \tag{1}
 
-### Cross-references
+### Referencias cruzadas
 
-See [Figura 1](#fig-puppies) for two cute puppies.
+En la [Figura 1](#fig-puppies) puedes ver dos cachorros.
 
-Black-Scholes ([Ecuación 1](#eq-black-scholes)) is a mathematical model
-that seeks to explain the behavior of financial derivatives, most
-commonly options.
+El modelo de Black-Scholes ([Ecuación 1](#eq-black-scholes)) describe el
+comportamiento de los derivados financieros, en particular de las
+opciones.
 
-## To-do
+## Lista de comprobación
 
-Code annotations
+Anotaciones de código
 
-Tabsets
+Grupos de pestañas
 
-Citations
+Citas
 
-Task lists
+Listas de tareas
 
-Figures
+Figuras
 
-Equations
+Ecuaciones
 
-Cross-references
+Referencias cruzadas
 
-Footnotes
+Notas al pie
 
-Callouts
+Recuadros en HTML
 
-[^1]: And here is the footnote.
+[^1]: Esta es la nota al pie.

@@ -1,6 +1,6 @@
-# Testing syntax highlighter
+# Prueba de resaltado de sintaxis
 
-Test how **pkgdown** highlights **R** code:
+Así resalta **pkgdown** la sintaxis del código de **R**.
 
 ``` r
 
@@ -15,7 +15,7 @@ library(dplyr)
 
 
 df <- fromJSON("https://raw.githubusercontent.com/dieghernan/Country-Codes-and-International-Organizations/master/outputs/Countrycodesfull.json")
-# Identify the Commonwealth acronym.
+# Identifica la sigla de la Commonwealth.
 orgsdb <- read.csv("https://raw.githubusercontent.com/dieghernan/Country-Codes-and-International-Organizations/master/outputs/CountrycodesOrgs.csv") |>
   distinct(org_id, org_name)
 
@@ -61,7 +61,7 @@ testmap <- ne_countries(50,
   select(ISO_3166_3 = adm0_a3) |>
   full_join(df_org)
 
-# Add tiny countries too.
+# Añade también los países pequeños.
 tiny <- ne_countries(50,
   "tiny_countries",
   returnclass = "sf"
@@ -69,7 +69,7 @@ tiny <- ne_countries(50,
   select(ISO_3166_3 = adm0_a3) |>
   full_join(df_org)
 
-# Identify dependencies.
+# Identifica los territorios dependientes.
 ISOCommon <- df_org |>
   filter(!is.na(C)) |>
   select(
@@ -80,11 +80,11 @@ tiny <- left_join(tiny, ISOCommon)
 tiny$C <- coalesce(tiny$C, tiny$C_sov)
 
 
-# Project the map.
+# Aplica la proyección al mapa.
 testmap_rob <- st_transform(testmap, "+proj=robin")
 tiny_rob <- st_transform(tiny, "+proj=robin")
 
-# Compute the bounding box.
+# Calcula el rectángulo envolvente.
 bbox <- st_linestring(rbind(
   c(-180, 90),
   c(180, 90),
@@ -97,7 +97,7 @@ bbox <- st_linestring(rbind(
   st_sfc(crs = 4326) |>
   st_transform(crs = "+proj=robin")
 
-# Plot the map.
+# Dibuja el mapa.
 par(mar = c(0, 0, 0, 0), bg = NA)
 plot(bbox,
   col = "#FFFFFF",
@@ -123,7 +123,7 @@ plot(
   add = TRUE
 )
 
-# Add all tiny countries.
+# Añade todos los países pequeños.
 plot(
   st_geometry(tiny_rob),
   col = "#000000",
@@ -131,7 +131,7 @@ plot(
   add = TRUE,
   pch = 21
 )
-# Add dependent tiny countries.
+# Añade los territorios pequeños dependientes.
 tiny_dependent_rob <- tiny_rob |>
   filter(!is.na(C)) |>
   filter(!is.na(ISO_3166_3.sov))
@@ -143,7 +143,7 @@ plot(
   pch = 21,
   add = TRUE
 )
-# Add independent tiny countries.
+# Añade los países pequeños independientes.
 tiny_independent_rob <- tiny_rob |>
   filter(!is.na(C)) |>
   filter(is.na(ISO_3166_3.sov))

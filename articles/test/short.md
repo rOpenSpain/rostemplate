@@ -1,3 +1,4 @@
-# A short page
+# Una página breve
 
-The footer should hug the bottom of the viewport.
+El pie de página debería quedar junto al borde inferior del área
+visible.

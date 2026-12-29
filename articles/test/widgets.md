@@ -1,7 +1,7 @@
-# HTML widgets
+# Widgets HTML
 
 ## Widgets
 
-Test spacing above the widget.
+Comprueba el espacio sobre el widget.
 
-Test spacing below the widget.
+Comprueba el espacio bajo el widget.

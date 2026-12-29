@@ -1,6 +1,6 @@
-# Precomputed R Markdown vignette
+# Viñeta precalculada de R Markdown
 
-This is an example of a precomputed R Markdown vignette.
+Este ejemplo muestra una viñeta precalculada de **R Markdown**.
 
 ``` r
 
@@ -10,16 +10,16 @@ ggplot(faithfuld, aes(waiting, eruptions)) +
   geom_raster(aes(fill = density))
 ```
 
-![Heatmap of Old Faithful eruptions. Waiting time between eruptions in
-minutes is on the horizontal axis and eruption duration in minutes is on
-the vertical axis. Fill color encodes estimated density. Two clusters
-correspond to shorter eruptions after shorter waits and longer eruptions
-after longer waits.](plot-1.png)
+![Mapa de calor de las erupciones del géiser Old Faithful. El eje
+horizontal muestra el tiempo entre erupciones y el vertical, su
+duración, ambos en minutos. El color indica la densidad estimada. Se
+observan dos grupos de erupciones, las breves tras esperas cortas y las
+prolongadas tras esperas largas.](plot-1.png)
 
-Waiting time and eruption duration density.
+Densidad conjunta del tiempo de espera y la duración de las erupciones.
 
-The remaining text is filler content used to test long article
-rendering.
+El texto de relleno permite comprobar cómo se muestran los artículos
+largos.
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
 efficitur massa risus, eu tincidunt magna finibus id. Donec quis
@@ -79,19 +79,19 @@ mauris imperdiet placerat nec vel erat. Duis accumsan felis sit amet
 purus efficitur, et lobortis urna feugiat. Curabitur tincidunt lectus
 eget enim efficitur, quis accumsan neque luctus.
 
-Generated 5 paragraphs, 523 words, 3547 bytes of Lorem ipsum dolor sit
-amet, consectetur adipiscing elit. Integer efficitur massa risus, eu
-tincidunt magna finibus id. Donec quis tincidunt est, sed commodo leo.
-Donec nec varius lacus. Mauris tempor nisi ipsum, id tincidunt ipsum
-porta vel. Sed blandit est sit amet bibendum egestas. Integer facilisis
-tortor viverra pellentesque efficitur. Sed non magna placerat, volutpat
-felis ac, iaculis mauris. Morbi tempor nulla vel enim tristique
-tristique. Nam sed purus aliquet, facilisis ligula vitae, accumsan
-metus. Integer porta nisi iaculis massa consequat, quis mollis tellus
-ultricies. Vestibulum vehicula lacinia eros, eu aliquam neque.
-Pellentesque hendrerit metus et nulla tristique, non sollicitudin odio
-mollis. Mauris vel eros vitae ipsum viverra sollicitudin imperdiet sed
-nibh. Nullam vel metus luctus, maximus elit eu, feugiat lectus.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
+efficitur massa risus, eu tincidunt magna finibus id. Donec quis
+tincidunt est, sed commodo leo. Donec nec varius lacus. Mauris tempor
+nisi ipsum, id tincidunt ipsum porta vel. Sed blandit est sit amet
+bibendum egestas. Integer facilisis tortor viverra pellentesque
+efficitur. Sed non magna placerat, volutpat felis ac, iaculis mauris.
+Morbi tempor nulla vel enim tristique tristique. Nam sed purus aliquet,
+facilisis ligula vitae, accumsan metus. Integer porta nisi iaculis massa
+consequat, quis mollis tellus ultricies. Vestibulum vehicula lacinia
+eros, eu aliquam neque. Pellentesque hendrerit metus et nulla tristique,
+non sollicitudin odio mollis. Mauris vel eros vitae ipsum viverra
+sollicitudin imperdiet sed nibh. Nullam vel metus luctus, maximus elit
+eu, feugiat lectus.
 
 Fusce ac massa sed lorem convallis suscipit sed vitae neque. Duis
 condimentum ante dolor, congue dictum ligula ullamcorper vitae. Praesent
@@ -137,5 +137,5 @@ mauris imperdiet placerat nec vel erat. Duis accumsan felis sit amet
 purus efficitur, et lobortis urna feugiat. Curabitur tincidunt lectus
 eget enim efficitur, quis accumsan neque luctus.
 
-**Generated 5 paragraphs, 523 words, 3547 bytes of [Lorem
+**Texto de relleno generado con [Lorem
 Ipsum](https://www.lipsum.com/)**.

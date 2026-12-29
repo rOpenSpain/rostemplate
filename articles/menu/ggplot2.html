@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>ggplot2 example • rostemplate</title>
+<title>Ejemplo de ggplot2 • rostemplate</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
@@ -16,9 +16,9 @@
 <script src="../../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../../deps/Roboto-0.5.0/font.css" rel="stylesheet">
 <link href="../../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../../deps/headroom-0.11.0/headroom.min.js"></script><script src="../../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../../deps/search-1.0.0/fuse.min.js"></script><script src="../../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../../pkgdown.js"></script><meta property="og:title" content="ggplot2 example">
-<meta name="description" content="Check how pkgdown renders ggplot2 figures in article pages.">
-<meta property="og:description" content="Check how pkgdown renders ggplot2 figures in article pages.">
+<script src="../../deps/headroom-0.11.0/headroom.min.js"></script><script src="../../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../../deps/search-1.0.0/fuse.min.js"></script><script src="../../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../../pkgdown.js"></script><meta property="og:title" content="Ejemplo de ggplot2">
+<meta name="description" content="Comprueba cómo muestra pkgdown los gráficos de ggplot2 en los artículos.">
+<meta property="og:description" content="Comprueba cómo muestra pkgdown los gráficos de ggplot2 en los artículos.">
 <meta property="og:image" content="https://ropenspain.github.io/rostemplate/logo.png">
 <meta property="og:image:alt" content="Logo de rOpenSpain">
 <meta name="twitter:card" content="summary_large_image">
@@ -53,8 +53,8 @@
     <li><a class="dropdown-item" href="../../articles/descargas.html">Descargas de paquetes de rOpenSpain</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Menú de pruebas</h6></li>
-    <li><a class="dropdown-item" href="../../articles/menu/ggplot2.html">ggplot2 example</a></li>
-    <li><a class="dropdown-item" href="../../articles/menu/highlight.html">Testing syntax highlighter</a></li>
+    <li><a class="dropdown-item" href="../../articles/menu/ggplot2.html">Ejemplo de ggplot2</a></li>
+    <li><a class="dropdown-item" href="../../articles/menu/highlight.html">Prueba de resaltado de sintaxis</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../../articles/index.html">Más artículos...</a></li>
   </ul>
@@ -86,7 +86,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../../logo.png" class="logo" alt=""><h1>ggplot2 example</h1>
+      <img src="../../logo.png" class="logo" alt=""><h1>Ejemplo de ggplot2</h1>
             
       
       <small class="dont-index">Código: <a href="https://github.com/ropenspain/rostemplate/blob/main/vignettes/menu/ggplot2.Rmd" class="external-link"><code>vignettes/menu/ggplot2.Rmd</code></a></small>
@@ -95,18 +95,18 @@
 
     
     
-<p>Example of a <strong>ggplot2</strong> image.</p>
+<p>Ejemplo de un gráfico creado con <strong>ggplot2</strong>.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Count rows or sums of weights.</span></span>
+<span><span class="co"># Cuenta las filas o suma los pesos.</span></span>
 <span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">class</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co"># Number of cars in each class.</span></span>
+<span><span class="co"># Número de vehículos de cada clase.</span></span>
 <span><span class="va">g</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_bar</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="ggplot2_files/figure-html/setup-1.png" class="r-plt" alt="Bar chart of vehicle counts by class in the mpg dataset. Vehicle class is on the horizontal axis and count is on the vertical axis. SUVs are the most common class and two-seaters are the least common.
+<img src="ggplot2_files/figure-html/setup-1.png" class="r-plt" alt="Gráfico de barras del conjunto de datos mpg. El eje horizontal indica la clase de vehículo y el vertical, el número de vehículos. Los SUV son los más frecuentes y los biplazas, los menos frecuentes.
 " width="2187.5"><p class="caption">
-A ggplot2 image
+Número de vehículos por clase.
 </p>
 </div>
   </main>

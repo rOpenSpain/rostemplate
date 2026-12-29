@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Precomputed Quarto vignette • rostemplate</title>
+<title>Viñeta precalculada de Quarto • rostemplate</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -18,7 +18,7 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="precompute-quarto_files/libs/quarto-html/popper.min.js"></script><script src="precompute-quarto_files/libs/quarto-html/tippy.umd.min.js"></script><link href="precompute-quarto_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="precompute-quarto_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Precomputed Quarto vignette">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Viñeta precalculada de Quarto">
 <meta property="og:image" content="https://ropenspain.github.io/rostemplate/logo.png">
 <meta property="og:image:alt" content="Logo de rOpenSpain">
 <meta name="twitter:card" content="summary_large_image">
@@ -53,8 +53,8 @@
     <li><a class="dropdown-item" href="../articles/descargas.html">Descargas de paquetes de rOpenSpain</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Menú de pruebas</h6></li>
-    <li><a class="dropdown-item" href="../articles/menu/ggplot2.html">ggplot2 example</a></li>
-    <li><a class="dropdown-item" href="../articles/menu/highlight.html">Testing syntax highlighter</a></li>
+    <li><a class="dropdown-item" href="../articles/menu/ggplot2.html">Ejemplo de ggplot2</a></li>
+    <li><a class="dropdown-item" href="../articles/menu/highlight.html">Prueba de resaltado de sintaxis</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">Más artículos...</a></li>
   </ul>
@@ -82,7 +82,7 @@
 </nav><div class="container template-quarto">
     <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Precomputed Quarto vignette</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Viñeta precalculada de Quarto</h1>
 
 
 
@@ -96,29 +96,29 @@
 
 
 
-    <p>This is an example of a precomputed Quarto vignette.</p>
+    <p>Este ejemplo muestra una viñeta precalculada de <strong>Quarto</strong>.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://ggplot2.tidyverse.org" class="external-link">"ggplot2"</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">faithfuld</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">waiting</span>, <span class="va">eruptions</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html" class="external-link">geom_raster</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="va">density</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="./plot_quarto-1.png" alt="Heatmap of Old Faithful eruptions. Waiting time between eruptions in minutes is on the horizontal axis and eruption duration in minutes is on the vertical axis. Fill color encodes estimated density. Two clusters correspond to shorter eruptions after shorter waits and longer eruptions after longer waits." width="100%"><p class="caption">
-Waiting time and eruption duration density.
+<img src="./plot_quarto-1.png" alt="Mapa de calor de las erupciones del géiser Old Faithful. El eje horizontal muestra el tiempo entre erupciones y el vertical, su duración, ambos en minutos. El color indica la densidad estimada. Se observan dos grupos de erupciones, las breves tras esperas cortas y las prolongadas tras esperas largas." width="100%"><p class="caption">
+Densidad conjunta del tiempo de espera y la duración de las erupciones.
 </p>
 </div>
-<p>The remaining text is filler content used to test long article rendering.</p>
+<p>El texto de relleno permite comprobar cómo se muestran los artículos largos.</p>
 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer efficitur massa risus, eu tincidunt magna finibus id. Donec quis tincidunt est, sed commodo leo. Donec nec varius lacus. Mauris tempor nisi ipsum, id tincidunt ipsum porta vel. Sed blandit est sit amet bibendum egestas. Integer facilisis tortor viverra pellentesque efficitur. Sed non magna placerat, volutpat felis ac, iaculis mauris. Morbi tempor nulla vel enim tristique tristique. Nam sed purus aliquet, facilisis ligula vitae, accumsan metus. Integer porta nisi iaculis massa consequat, quis mollis tellus ultricies. Vestibulum vehicula lacinia eros, eu aliquam neque. Pellentesque hendrerit metus et nulla tristique, non sollicitudin odio mollis. Mauris vel eros vitae ipsum viverra sollicitudin imperdiet sed nibh. Nullam vel metus luctus, maximus elit eu, feugiat lectus.</p>
 <p>Fusce ac massa sed lorem convallis suscipit sed vitae neque. Duis condimentum ante dolor, congue dictum ligula ullamcorper vitae. Praesent eros neque, dictum sit amet venenatis et, suscipit vitae diam. Praesent venenatis, dui sit amet euismod luctus, dolor velit tempus neque, at elementum ante sapien eget nisi. Fusce at tempus orci, et porttitor elit. Donec dapibus enim sem, at interdum ligula dapibus quis. In sit amet commodo arcu. Aliquam sit amet porta eros, at porta felis. Nullam consectetur hendrerit elit nec pulvinar. Praesent nec imperdiet nulla, sed pellentesque mi. Donec facilisis orci est, vitae aliquam tortor elementum id. Nunc nec porta dolor, id aliquet sem. Pellentesque ac elementum nisl. Donec faucibus arcu arcu, nec semper sapien interdum id. Curabitur a sollicitudin tortor.</p>
 <p>Mauris a nisi metus. Sed sollicitudin, nisi et condimentum facilisis, elit neque pretium mauris, et varius erat nulla vitae purus. Nullam sed tellus ac nulla laoreet cursus. In ultricies, leo ut pharetra egestas, purus enim placerat turpis, in gravida leo nisi non ligula. Aenean blandit ligula sit amet diam posuere, vestibulum euismod tortor dapibus. Pellentesque ligula purus, condimentum nec luctus vel, feugiat id leo. Quisque viverra a erat ac scelerisque. Nunc bibendum ac neque et congue.</p>
 <p>Vestibulum gravida, elit sit amet molestie luctus, enim arcu fringilla odio, at malesuada mauris purus sed metus. Nunc lorem tortor, fringilla quis maximus vel, aliquet ut orci. Aliquam pulvinar sodales magna, consequat fermentum arcu consectetur non. Donec et ligula leo. Vestibulum porttitor porttitor est id mattis. Phasellus non vulputate ante. Aenean maximus orci orci, et dignissim urna finibus in. Cras tortor est, feugiat et urna quis, interdum sodales metus. Pellentesque neque est, aliquet volutpat condimentum ac, gravida in mi.</p>
 <p>In hac habitasse platea dictumst. In hac habitasse platea dictumst. Maecenas finibus, enim ac tristique ornare, velit turpis gravida erat, sed mattis libero elit vel dolor. Phasellus sem tortor, mattis id efficitur eget, tristique ut odio. Sed bibendum vehicula lacus, non elementum magna tempor a. Phasellus id est pulvinar, porta arcu vel, venenatis urna. Suspendisse quis consequat arcu. Quisque auctor lacus in nisl tristique volutpat. Suspendisse non placerat leo. Praesent pellentesque velit at lectus malesuada, at convallis quam aliquam. Nullam sit amet sem risus. Sed maximus consectetur dui at lacinia. Suspendisse posuere accumsan vestibulum. Maecenas vel sem placerat mauris imperdiet placerat nec vel erat. Duis accumsan felis sit amet purus efficitur, et lobortis urna feugiat. Curabitur tincidunt lectus eget enim efficitur, quis accumsan neque luctus.</p>
-<p>Generated 5 paragraphs, 523 words, 3547 bytes of Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer efficitur massa risus, eu tincidunt magna finibus id. Donec quis tincidunt est, sed commodo leo. Donec nec varius lacus. Mauris tempor nisi ipsum, id tincidunt ipsum porta vel. Sed blandit est sit amet bibendum egestas. Integer facilisis tortor viverra pellentesque efficitur. Sed non magna placerat, volutpat felis ac, iaculis mauris. Morbi tempor nulla vel enim tristique tristique. Nam sed purus aliquet, facilisis ligula vitae, accumsan metus. Integer porta nisi iaculis massa consequat, quis mollis tellus ultricies. Vestibulum vehicula lacinia eros, eu aliquam neque. Pellentesque hendrerit metus et nulla tristique, non sollicitudin odio mollis. Mauris vel eros vitae ipsum viverra sollicitudin imperdiet sed nibh. Nullam vel metus luctus, maximus elit eu, feugiat lectus.</p>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer efficitur massa risus, eu tincidunt magna finibus id. Donec quis tincidunt est, sed commodo leo. Donec nec varius lacus. Mauris tempor nisi ipsum, id tincidunt ipsum porta vel. Sed blandit est sit amet bibendum egestas. Integer facilisis tortor viverra pellentesque efficitur. Sed non magna placerat, volutpat felis ac, iaculis mauris. Morbi tempor nulla vel enim tristique tristique. Nam sed purus aliquet, facilisis ligula vitae, accumsan metus. Integer porta nisi iaculis massa consequat, quis mollis tellus ultricies. Vestibulum vehicula lacinia eros, eu aliquam neque. Pellentesque hendrerit metus et nulla tristique, non sollicitudin odio mollis. Mauris vel eros vitae ipsum viverra sollicitudin imperdiet sed nibh. Nullam vel metus luctus, maximus elit eu, feugiat lectus.</p>
 <p>Fusce ac massa sed lorem convallis suscipit sed vitae neque. Duis condimentum ante dolor, congue dictum ligula ullamcorper vitae. Praesent eros neque, dictum sit amet venenatis et, suscipit vitae diam. Praesent venenatis, dui sit amet euismod luctus, dolor velit tempus neque, at elementum ante sapien eget nisi. Fusce at tempus orci, et porttitor elit. Donec dapibus enim sem, at interdum ligula dapibus quis. In sit amet commodo arcu. Aliquam sit amet porta eros, at porta felis. Nullam consectetur hendrerit elit nec pulvinar. Praesent nec imperdiet nulla, sed pellentesque mi. Donec facilisis orci est, vitae aliquam tortor elementum id. Nunc nec porta dolor, id aliquet sem. Pellentesque ac elementum nisl. Donec faucibus arcu arcu, nec semper sapien interdum id. Curabitur a sollicitudin tortor.</p>
 <p>Mauris a nisi metus. Sed sollicitudin, nisi et condimentum facilisis, elit neque pretium mauris, et varius erat nulla vitae purus. Nullam sed tellus ac nulla laoreet cursus. In ultricies, leo ut pharetra egestas, purus enim placerat turpis, in gravida leo nisi non ligula. Aenean blandit ligula sit amet diam posuere, vestibulum euismod tortor dapibus. Pellentesque ligula purus, condimentum nec luctus vel, feugiat id leo. Quisque viverra a erat ac scelerisque. Nunc bibendum ac neque et congue.</p>
 <p>Vestibulum gravida, elit sit amet molestie luctus, enim arcu fringilla odio, at malesuada mauris purus sed metus. Nunc lorem tortor, fringilla quis maximus vel, aliquet ut orci. Aliquam pulvinar sodales magna, consequat fermentum arcu consectetur non. Donec et ligula leo. Vestibulum porttitor porttitor est id mattis. Phasellus non vulputate ante. Aenean maximus orci orci, et dignissim urna finibus in. Cras tortor est, feugiat et urna quis, interdum sodales metus. Pellentesque neque est, aliquet volutpat condimentum ac, gravida in mi.</p>
 <p>In hac habitasse platea dictumst. In hac habitasse platea dictumst. Maecenas finibus, enim ac tristique ornare, velit turpis gravida erat, sed mattis libero elit vel dolor. Phasellus sem tortor, mattis id efficitur eget, tristique ut odio. Sed bibendum vehicula lacus, non elementum magna tempor a. Phasellus id est pulvinar, porta arcu vel, venenatis urna. Suspendisse quis consequat arcu. Quisque auctor lacus in nisl tristique volutpat. Suspendisse non placerat leo. Praesent pellentesque velit at lectus malesuada, at convallis quam aliquam. Nullam sit amet sem risus. Sed maximus consectetur dui at lacinia. Suspendisse posuere accumsan vestibulum. Maecenas vel sem placerat mauris imperdiet placerat nec vel erat. Duis accumsan felis sit amet purus efficitur, et lobortis urna feugiat. Curabitur tincidunt lectus eget enim efficitur, quis accumsan neque luctus.</p>
-<p><strong>Generated 5 paragraphs, 523 words, 3547 bytes of <a href="https://www.lipsum.com/" class="external-link">Lorem Ipsum</a></strong>.</p>
+<p><strong>Texto de relleno generado con <a href="https://www.lipsum.com/" class="external-link">Lorem Ipsum</a></strong>.</p>
 
 
 

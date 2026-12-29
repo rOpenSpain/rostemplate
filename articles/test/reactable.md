@@ -1,4 +1,4 @@
-# Reactable example
+# Ejemplo de reactable
 
 ``` r
 
@@ -23,10 +23,14 @@ reactable(
   paginationType = "jump",
   elementId = "cars",
   columns = list(
+    Model = colDef(name = "Modelo"),
+    Type = colDef(name = "Tipo"),
+    AirBags = colDef(name = "Airbags"),
+    Price = colDef(name = "Precio"),
     Manufacturer = colDef(
       sticky = "left",
       rowHeader = TRUE,
-      name = "",
+      name = "Fabricante",
       cell = function(value) {
         htmltools::strong(value)
       }

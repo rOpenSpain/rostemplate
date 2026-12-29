@@ -1,23 +1,24 @@
-# Output rendering
+# Presentación de resultados
 
-This vignette tests **pkgdown** output rendering for several use cases.
+Esta viñeta muestra cómo presenta **pkgdown** distintos tipos de
+resultados.
 
-## Footnotes
+## Notas al pie
 
-This paragraph checks footnote rendering.[^1]
+Este párrafo muestra una referencia a una nota al pie.[^1]
 
-## Figures
+## Figuras
 
 ``` r
 
 plot(1:10)
 ```
 
-![Scatter chart of values 1 through 10 against their index. Both axes
-range from 1 to 10, with points on a straight ascending
-diagonal.](rendering_files/figure-html/unnamed-chunk-2-1.png)
+![Diagrama de dispersión de los valores del 1 al 10 frente a su índice.
+Ambos ejes van de 1 a 10. Los puntos forman una diagonal
+ascendente.](rendering_files/figure-html/unnamed-chunk-2-1.png)
 
-## External files
+## Archivos externos
 
 ``` r
 
@@ -26,21 +27,21 @@ x
 #> [1] "a" "b" "c" "d"
 ```
 
-![bacon](bacon.jpg)
+![Beicon](bacon.jpg)
 
-bacon
+Beicon
 
-## Details tag
+## Etiqueta `details`
 
-This should only be shown when required
+Este texto solo aparece al desplegar el bloque.
 
-Multiple paragraphs
+Varios párrafos
 
-First paragraph.
+Primer párrafo.
 
-Second paragraph.
+Segundo párrafo.
 
-Some R code
+Código de R
 
 ``` r
 
@@ -48,45 +49,45 @@ Some R code
 #> [1] 3
 ```
 
-## Tables
+## Tablas
 
 | col 1 | col 2 | col 3 | col 4 |
 |:---|:---|:--:|:--:|
-| Brightness | Total brightness, total reflectance, spectral intensity | y = x^2 | test |
+| Brillo | Brillo total, reflectancia total, intensidad espectral | y = x^2 | prueba |
 
-## Math
+## Fórmulas
 
 f(x) = \dfrac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu^2)}{2\sigma^2}}
 
-Inline equations: y=x^2.
+Ecuaciones en línea: y=x^2.
 
-## Search
+## Búsqueda
 
-This text should be marked as highlighted by search.
+La búsqueda debería resaltar este texto.
 
-This text too.
+Este texto también.
 
-## Buttons
+## Botones
 
-Primary
+Principal
 
-Secondary
+Secundario
 
-Success
+Éxito
 
-Danger
+Peligro
 
-Warning
+Advertencia
 
-Info
+Información
 
-Light
+Claro
 
-Dark
+Oscuro
 
-## Code
+## Código
 
-### Line width
+### Ancho de línea
 
 ``` r
 
@@ -105,20 +106,20 @@ cat(rep("xy", 100), sep = "")
 #> xyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxy
 ```
 
-### Should be highlighted
+### Código con resaltado
 
-Valid **R** code in `\preformatted{}`:
+Código válido de **R** en `\preformatted{}`:
 
     mean(a + 1)
 
-**R** code in `R` block:
+Código de **R** en un bloque `R`:
 
 ``` r
 
 mean(a + 1)
 ```
 
-**R** code in `r` block:
+Código de **R** en un bloque `r`:
 
 ``` r
 
@@ -131,157 +132,157 @@ YAML
 yaml: [a, 1]
 ```
 
-### Shouldn’t be highlighted
+### Código sin resaltado
 
-Non-**R** code in `\preformatted{}`:
+Código de otro lenguaje en `\preformatted{}`:
 
     yaml: [a, b, c]
 
-### `pre` blocks
+### Bloques `pre`
 
-Testing margins and copy buttons on small screens.
-
-``` r
-
-txt <- "Not wrapped; check the copy button behavior."
-```
-
-Wrapped in a `<section>` (e.g., `section > div > pre`).
+Prueba de los márgenes y los botones de copia en pantallas pequeñas.
 
 ``` r
 
-txt <- "Wrapped in section"
+txt <- "Sin contenedor. Comprueba el botón de copia."
 ```
 
-> This is a blockquote with enough text to test the width of the code
-> block and verify whether it aligns with the paragraph width.
+Dentro de un elemento `<section>` (por ejemplo, `section > div > pre`).
+
+``` r
+
+txt <- "Dentro de section"
+```
+
+> Esta cita contiene suficiente texto para comprobar si el ancho del
+> bloque de código coincide con el del párrafo.
 >
 > ``` r
 >
-> txt <- "Wrapped in blockquote; margins are preserved."
+> txt <- "Dentro de blockquote. Se conservan los márgenes."
 > ```
 >
-> Continue…
+> Continuación…
 
-- This list item includes enough text to test the width of the code
-  block and check whether it matches the paragraph width.
+- Este elemento de la lista contiene suficiente texto para comprobar si
+  el ancho del bloque de código coincide con el del párrafo.
 
   ``` r
 
-  txt <- "Wrapped in li; margins are preserved."
+  txt <- "Dentro de li. Se conservan los márgenes."
   ```
 
-- Another bullet.
+- Otro elemento.
 
-  1.  Nested list.
+  1.  Lista anidada.
 
-  2.  Second-level item with enough text to test the width of the code
-      block and confirm alignment with the paragraph.
+  2.  Elemento de segundo nivel con suficiente texto para comprobar el
+      ancho del bloque de código y su alineación con el párrafo.
 
       ``` r
 
-      txt <- "Wrapped in li; margins are preserved."
+      txt <- "Dentro de li. Se conservan los márgenes."
       ```
 
-  3.  Nested list continues.
+  3.  Continuación de la lista anidada.
 
-`<pre>` block inside a `<details>` element.
+Bloque `<pre>` dentro de un elemento `<details>`.
 
 ``` r
 
-txt <- "Wrapped in details"
+txt <- "Dentro de details"
 ```
 
 ### Crayon
 
 ``` r
 
-cat(cli::col_red("This is red"), "\n")
-#> This is red
-cat(cli::col_blue("This is blue\n"), "\n")
-#> This is blue
+cat(cli::col_red("Texto en rojo"), "\n")
+#> Texto en rojo
+cat(cli::col_blue("Texto en azul\n"), "\n")
+#> Texto en azul
 #> 
 
-message(cli::col_green("This is green"))
-#> This is green
+message(cli::col_green("Texto en verde"))
+#> Texto en verde
 
-warning(cli::style_bold("This is bold"))
-#> Warning: This is bold
+warning(cli::style_bold("Texto en negrita"))
+#> Warning: Texto en negrita
 ```
 
-Some text.
+Un poco de texto.
 
 ``` r
 
-stop(cli::style_italic("This is italic"), call. = FALSE)
+stop(cli::style_italic("Texto en cursiva"), call. = FALSE)
 #> Error:
-#> ! This is italic
+#> ! Texto en cursiva
 ```
 
-Some more text.
+Algo más de texto.
 
-## Quoted text
+## Citas textuales
 
-> Single-line quote about something miscellaneous.
+> Ejemplo de cita de una sola línea.
 
-> A **Bootstrap** 5 blockquote with footer.
+> Una cita en bloque con pie de **Bootstrap** 5.
 
-Someone famous in Source Title
+Alguien famoso en Título de la fuente
 
-Flush  
- 1 space indent  
-  2 space indent  
-   3 space indent
+Sin sangría  
+ Sangría de un espacio  
+  Sangría de dos espacios  
+   Sangría de tres espacios
 
-## This section is unnumbered
+## Sección sin numerar
 
-There should be no bug here.
+Esta sección debería mostrarse sin errores.
 
-## Tabsets
+## Grupos de pestañas
 
-### Tabset with pills
+### Pestañas con botones redondeados
 
-- Tab 1
-- Tab 2
+- Pestaña 1
+- Pestaña 2
 
-Tab content.
+Contenido de la pestaña.
 
 ``` r
 
 1 + 1
 ```
 
-The heading below should be “cool”.
+El siguiente encabezado debería decir «Genial».
 
-##### cool
+##### Genial
 
-More tab content.
+Más contenido de la pestaña.
 
-More tab content.
+Más contenido de la pestaña.
 
-### Tabset without pills
+### Pestañas sin botones redondeados
 
-- Tab 1
-- Tab 2
+- Pestaña 1
+- Pestaña 2
 
-More tab content.
+Más contenido de la pestaña.
 
 ``` r
 
 plot(1:42)
 ```
 
-![Scatter chart of values 1 through 42 against their index. Both axes
-range from 1 to 42, with points on a straight ascending
-diagonal.](rendering_files/figure-html/unnamed-chunk-8-1.png)
+![Diagrama de dispersión de los valores del 1 al 42 frente a su índice.
+Ambos ejes van de 1 a 42. Los puntos forman una diagonal
+ascendente.](rendering_files/figure-html/unnamed-chunk-8-1.png)
 
-This tab should be active.
+Esta pestaña debería estar activa.
 
-### Fading tabset
+### Pestañas con transición gradual
 
-- English
-- French
-- German
+- Inglés
+- Francés
+- Alemán
 
 Hello!
 
@@ -289,19 +290,19 @@ Bonjour!
 
 Guten Tag.
 
-## Deep headings
+## Encabezados anidados
 
-### Heading 3
+### Encabezado de nivel 3
 
-#### Heading 4
+#### Encabezado de nivel 4
 
-##### Heading 5
+##### Encabezado de nivel 5
 
-## Very long words
+## Palabras muy largas
 
-This word should be broken across multiple lines on mobile, rather than
-making the page scroll horizontally:
+En el móvil, esta palabra debería dividirse en varias líneas para evitar
+el desplazamiento horizontal.
 
-Ccccccccccccaaaaaaaaaaaaaaatttttttttttttttttssssssssssssssss
+Ggggggggggggaaaaaaaaaaaaaaatttttttttttttoooooooooosssssssssss
 
-[^1]: Including **footnotes**.
+[^1]: Ejemplo de **nota al pie**.

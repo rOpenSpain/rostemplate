@@ -1,4 +1,4 @@
-# Leaflet example
+# Ejemplo de leaflet
 
 ``` r
 
@@ -8,16 +8,16 @@ data(quakes)
 outline <- quakes[chull(quakes$long, quakes$lat), ]
 
 leaflet(quakes, elementId = "example-leaflet") |>
-  # Base groups
-  addTiles(group = "OSM (default)") |>
-  addProviderTiles(providers$Esri.WorldImagery, group = "World Imagery (satellite)") |>
-  # Overlay groups
+  # Capas base
+  addTiles(group = "OSM (predeterminada)") |>
+  addProviderTiles(providers$Esri.WorldImagery, group = "World Imagery (satélite)") |>
+  # Capas superpuestas
   addCircles(
     ~long,
     ~lat,
     ~ 10^mag / 5,
     stroke = FALSE,
-    group = "Quakes",
+    group = "Terremotos",
     fillColor = "tomato"
   ) |>
   addPolygons(
@@ -27,16 +27,16 @@ leaflet(quakes, elementId = "example-leaflet") |>
     fill = FALSE,
     weight = 2,
     color = "#FFFFCC",
-    group = "Outline"
+    group = "Contorno"
   ) |>
-  addMarkers(~long, ~lat, popup = ~ as.character(mag), label = ~ as.character(mag), group = "Marker") |>
-  # Layers control
+  addMarkers(~long, ~lat, popup = ~ as.character(mag), label = ~ as.character(mag), group = "Marcadores") |>
+  # Control de capas
   addLayersControl(
     baseGroups = c(
-      "OSM (default)",
-      "World Imagery (satellite)"
+      "OSM (predeterminada)",
+      "World Imagery (satélite)"
     ),
-    overlayGroups = c("Quakes", "Outline", "Marker"),
+    overlayGroups = c("Terremotos", "Contorno", "Marcadores"),
     options = layersControlOptions(collapsed = FALSE)
   )
 ```

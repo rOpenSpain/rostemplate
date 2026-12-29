@@ -1,8 +1,9 @@
-# Code
+# Código
 
-This article checks how code blocks render in the template.
+Este artículo muestra cómo presenta la plantilla los bloques de código.
 
-The following code block is used as a long syntax highlighting fixture.
+El siguiente bloque permite probar el resaltado de sintaxis en código
+extenso.
 
 ``` r
 
@@ -11,10 +12,10 @@ render_rmarkdown <- function(pkg, input, output, ..., copy_images = TRUE, quiet 
   output_path <- path_abs(output, pkg$dst_path)
 
   if (!file_exists(input_path)) {
-    stop("Can't find ", src_path(input), call. = FALSE)
+    stop("No se encuentra ", src_path(input), call. = FALSE)
   }
 
-  cat_line("Reading ", src_path(input))
+  cat_line("Leyendo ", src_path(input))
   digest <- file_digest(output_path)
 
   args <- list(
@@ -42,10 +43,10 @@ render_rmarkdown <- function(pkg, input, output, ..., copy_images = TRUE, quiet 
       )
     ),
     error = function(cnd) {
-      rule("RMarkdown error")
+      rule("Error de R Markdown")
       cat(gsub("\r", "", cnd$stderr, fixed = TRUE))
       rule()
-      abort("Failed to render RMarkdown", parent = cnd)
+      abort("No se pudo procesar el archivo de R Markdown", parent = cnd)
     }
   )
 
@@ -58,20 +59,20 @@ render_rmarkdown <- function(pkg, input, output, ..., copy_images = TRUE, quiet 
     )
   }
   if (digest != file_digest(output_path)) {
-    cat_line("Writing ", dst_path(output))
+    cat_line("Escribiendo ", dst_path(output))
   }
 
-  # Copy images needed by the document.
+  # Copia las imágenes que necesita el documento.
   if (copy_images) {
     ext <- rmarkdown::find_external_resources(input_path)
 
-    # Copy web resources and explicit files beneath vignettes/.
+    # Copia los recursos web y los archivos indicados en vignettes/.
     is_child <- path_has_parent(ext$path, ".")
     ext_path <- ext$path[(ext$web | ext$explicit) & is_child]
 
     src <- path(path_dir(input_path), ext_path)
     dst <- path(path_dir(output_path), ext_path)
-    # Make sure destination paths exist before copying files there.
+    # Crea las carpetas de destino antes de copiar los archivos.
     dir_create(unique(path_dir(dst)))
     file_copy(src, dst, overwrite = TRUE)
   }

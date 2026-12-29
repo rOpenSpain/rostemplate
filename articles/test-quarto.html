@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Quarto vignettes • rostemplate</title>
+<title>Viñetas de Quarto • rostemplate</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -18,7 +18,7 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="test-quarto_files/libs/quarto-html/popper.min.js"></script><script src="test-quarto_files/libs/quarto-html/tippy.umd.min.js"></script><link href="test-quarto_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="test-quarto_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Quarto vignettes">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Viñetas de Quarto">
 <meta property="og:image" content="https://ropenspain.github.io/rostemplate/logo.png">
 <meta property="og:image:alt" content="Logo de rOpenSpain">
 <meta name="twitter:card" content="summary_large_image">
@@ -53,8 +53,8 @@
     <li><a class="dropdown-item" href="../articles/descargas.html">Descargas de paquetes de rOpenSpain</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Menú de pruebas</h6></li>
-    <li><a class="dropdown-item" href="../articles/menu/ggplot2.html">ggplot2 example</a></li>
-    <li><a class="dropdown-item" href="../articles/menu/highlight.html">Testing syntax highlighter</a></li>
+    <li><a class="dropdown-item" href="../articles/menu/ggplot2.html">Ejemplo de ggplot2</a></li>
+    <li><a class="dropdown-item" href="../articles/menu/highlight.html">Prueba de resaltado de sintaxis</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">Más artículos...</a></li>
   </ul>
@@ -82,7 +82,7 @@
 </nav><div class="container template-quarto">
     <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Quarto vignettes</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Viñetas de Quarto</h1>
 
 
 
@@ -96,33 +96,31 @@
 
 
 
-    <p><strong>pkgdown</strong> uses <strong>Quarto</strong> only to generate HTML and then supplies its own CSS and JavaScript. When <strong>Quarto</strong> introduces new features, <strong>pkgdown</strong> may lag behind in supporting them. If you try something that does not work and is not mentioned explicitly below, please <a href="https://github.com/r-lib/pkgdown/issues" class="external-link">file an issue</a> so we can look into it.</p>
-<section class="level2"><h2 id="operation">Operation<a class="anchor" aria-label="anchor" href="#operation"></a>
+    <p><strong>pkgdown</strong> usa <strong>Quarto</strong> para generar el HTML y luego aplica sus propios estilos CSS y scripts de JavaScript. <strong>pkgdown</strong> puede tardar en incorporar las novedades de <strong>Quarto</strong>. Si encuentras algún problema que no se mencione aquí, <a href="https://github.com/r-lib/pkgdown/issues" class="external-link">abre una incidencia</a> para que el equipo pueda revisarlo.</p>
+<section class="level2"><h2 id="funcionamiento">Funcionamiento<a class="anchor" aria-label="anchor" href="#funcionamiento"></a>
 </h2>
-<p><strong>pkgdown</strong> turns your articles directory into a <strong>Quarto</strong> project by temporarily adding a <code>_quarto.yml</code> file to that directory. You can also add your own to control options for all <strong>Quarto</strong> articles. If you do so and have a mix of <code>.qmd</code> and <code>.Rmd</code> files, you need to include the following YAML so that <strong>R Markdown</strong> can continue to handle the <code>.Rmd</code> files:</p>
+<p><strong>pkgdown</strong> convierte la carpeta de artículos en un proyecto de <strong>Quarto</strong> al añadir temporalmente un archivo <code>_quarto.yml</code>. Puedes crear tu propio archivo para configurar todos los artículos de <strong>Quarto</strong>. Si la carpeta contiene archivos <code>.qmd</code> y <code>.Rmd</code>, incluye este bloque YAML para que <strong>R Markdown</strong> siga procesando los archivos <code>.Rmd</code>.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">render</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">'*.qmd'</span><span class="kw">]</span></span></code></pre></div>
 <section class="level3"><h3 id="github-actions">GitHub Actions<a class="anchor" aria-label="anchor" href="#github-actions"></a>
 </h3>
-<p>The <code>setup-r-dependencies</code> action will <a href="https://github.com/r-lib/actions/tree/v2-branch/setup-r-dependencies#usage" class="external-link">automatically</a> install <strong>Quarto</strong> in <strong>GitHub Actions</strong> if a <code>.qmd</code> file is present in your repository (see the <code>install-quarto</code> parameter for more details).</p>
-</section></section><section class="level2"><h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
+<p>La acción <code>setup-r-dependencies</code> instala <strong>Quarto</strong> <a href="https://github.com/r-lib/actions/tree/v2-branch/setup-r-dependencies#usage" class="external-link">automáticamente</a> en <strong>GitHub Actions</strong> si el repositorio contiene algún archivo <code>.qmd</code>. Consulta el parámetro <code>install-quarto</code> para obtener más información.</p>
+</section></section><section class="level2"><h2 id="limitaciones">Limitaciones<a class="anchor" aria-label="anchor" href="#limitaciones"></a>
 </h2>
-<!-- FIXME: Verify callout support, this limitation conflicts with the completed
-callout item below and the examples in test/quarto-features.qmd. -->
 <ul>
-<li><p>Callouts are not currently supported (<a href="https://github.com/quarto-dev/quarto-cli/issues/9963" class="external-link uri">https://github.com/quarto-dev/quarto-cli/issues/9963</a>).</p></li>
-<li><p><strong>pkgdown</strong> assumes that you are using <a href="https://quarto-dev.github.io/quarto-r/articles/hello.html" class="external-link"><strong>Quarto</strong> vignette style</a>, or more generally an HTML format with <a href="https://quarto.org/docs/output-formats/html-basics.html#minimal-html" class="external-link"><code>minimal: true</code></a>. Specifically, only HTML vignettes are currently supported.</p></li>
-<li><p>You cannot customize <strong>Mermaid</strong> styles with <strong>Quarto</strong> <strong>Mermaid</strong> themes. If you want to change the colors, provide your own custom CSS as shown in the <a href="https://quarto.org/docs/authoring/diagrams.html#customizing-mermaid" class="external-link"><strong>Quarto</strong> documentation</a>.</p></li>
-<li><p><strong>pkgdown</strong> passes the <code>lang</code> setting on to <strong>Quarto</strong>, but the set of available languages is not perfectly matched. Learn how to supply your own translations in the <a href="https://quarto.org/docs/authoring/language.html" class="external-link">Quarto documentation</a>.</p></li>
-</ul></section><section class="level2"><h2 id="supported-features">Supported features<a class="anchor" aria-label="anchor" href="#supported-features"></a>
+<li><p>Los recuadros del artículo «Funciones de Quarto» usan HTML explícito. Consulta la incidencia sobre los recuadros nativos de <strong>Quarto</strong> (<a href="https://github.com/quarto-dev/quarto-cli/issues/9963" class="external-link uri">https://github.com/quarto-dev/quarto-cli/issues/9963</a>).</p></li>
+<li><p><strong>pkgdown</strong> espera que uses el <a href="https://quarto-dev.github.io/quarto-r/articles/hello.html" class="external-link">formato de viñeta de <strong>Quarto</strong></a> o un formato HTML con <a href="https://quarto.org/docs/output-formats/html-basics.html#minimal-html" class="external-link"><code>minimal: true</code></a>. Solo se admiten viñetas HTML.</p></li>
+<li><p>Para cambiar los colores de los diagramas de <strong>Mermaid</strong>, usa CSS propio en lugar de los temas de <strong>Mermaid</strong> de <strong>Quarto</strong>. Consulta la <a href="https://quarto.org/docs/authoring/diagrams.html#customizing-mermaid" class="external-link">documentación de <strong>Quarto</strong></a>.</p></li>
+<li><p><strong>pkgdown</strong> transmite el valor de <code>lang</code> a <strong>Quarto</strong>, aunque los idiomas disponibles no coinciden del todo. Para añadir tus propias traducciones, consulta la <a href="https://quarto.org/docs/authoring/language.html" class="external-link">documentación de <strong>Quarto</strong></a>.</p></li>
+</ul></section><section class="level2"><h2 id="funciones-compatibles">Funciones compatibles<a class="anchor" aria-label="anchor" href="#funciones-compatibles"></a>
 </h2>
-<p>The following sections demonstrate useful <strong>Quarto</strong> features so that we can make sure they work.</p>
-<section class="level3"><h3 id="inline-formatting">Inline formatting<a class="anchor" aria-label="anchor" href="#inline-formatting"></a>
+<p>Los siguientes ejemplos permiten comprobar varias funciones de <strong>Quarto</strong>.</p>
+<section class="level3"><h3 id="formato-en-línea">Formato en línea<a class="anchor" aria-label="anchor" href="#formato-en-l%C3%ADnea"></a>
 </h3>
 <ul>
-<li><p><span class="smallcaps">Small caps</span></p></li>
-<li><p>Here is a footnote reference<a class="footnote-ref" role="doc-noteref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;And here is the footnote.&lt;/p&gt;"><sup>1</sup></a></p></li>
-</ul></section><section class="level3"><h3 id="code">Code<a class="anchor" aria-label="anchor" href="#code"></a>
+<li><p><span class="smallcaps">Versalitas</span></p></li>
+<li><p>Esta es una referencia a una nota al pie.<a class="footnote-ref" role="doc-noteref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;Esta es la nota al pie.&lt;/p&gt;"><sup>1</sup></a></p></li>
+</ul></section><section class="level3"><h3 id="código">Código<a class="anchor" aria-label="anchor" href="#c%C3%B3digo"></a>
 </h3>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
@@ -134,12 +132,12 @@ callout item below and the examples in test/quarto-features.qmd. -->
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
 <div>
-<figure><p><img src="test-quarto_files/figure-html/unnamed-chunk-1-1.png" alt="Scatter chart of values 1 through 3 against their index. Both axes range from 1 to 3, with points on a straight ascending diagonal." width="672"></p>
+<figure><p><img src="test-quarto_files/figure-html/unnamed-chunk-1-1.png" alt="Diagrama de dispersión de los valores del 1 al 3 frente a su índice. Ambos ejes van de 1 a 3. Los puntos forman una diagonal ascendente." width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-</section><section class="level3"><h3 id="figures">Figures<a class="anchor" aria-label="anchor" href="#figures"></a>
+</section><section class="level3"><h3 id="figuras">Figuras<a class="anchor" aria-label="anchor" href="#figuras"></a>
 </h3>
 <div id="fig-puppies" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-puppies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -150,7 +148,7 @@ callout item below and the examples in test/quarto-features.qmd. -->
 <img src="pitbull.jpg" data-ref-parent="fig-puppies">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-pitbull-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) A sketch of a pit bull puppy
+(a) Boceto de un cachorro de pitbull
 </figcaption></figure>
 </div>
 </div>
@@ -160,17 +158,17 @@ callout item below and the examples in test/quarto-features.qmd. -->
 <img src="shar-pei.jpg" data-ref-parent="fig-puppies">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-shar-pei-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) A sketch of a shar-pei puppy
+(b) Boceto de un cachorro de shar pei
 </figcaption></figure>
 </div>
 </div>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-puppies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura 1: Cute puppies
+Figura 1: Dos cachorros
 </figcaption></figure>
 </div>
-</section><section class="level3"><h3 id="equations">Equations<a class="anchor" aria-label="anchor" href="#equations"></a>
+</section><section class="level3"><h3 id="ecuaciones">Ecuaciones<a class="anchor" aria-label="anchor" href="#ecuaciones"></a>
 </h3>
 <p><span id="eq-black-scholes"><span class="math display">
 \frac{\partial \mathrm C}{ \partial \mathrm t } + \frac{1}{2}\sigma^{2} \mathrm S^{2}
@@ -178,22 +176,22 @@ Figura 1: Cute puppies
   + \mathrm r \mathrm S \frac{\partial \mathrm C}{\partial \mathrm S}\ =
   \mathrm r \mathrm C
 \tag{1}</span></span></p>
-</section><section class="level3"><h3 id="cross-references">Cross-references<a class="anchor" aria-label="anchor" href="#cross-references"></a>
+</section><section class="level3"><h3 id="referencias-cruzadas">Referencias cruzadas<a class="anchor" aria-label="anchor" href="#referencias-cruzadas"></a>
 </h3>
-<p>See <a href="#fig-puppies" class="quarto-xref">Figura 1</a> for two cute puppies.</p>
-<p>Black-Scholes (<a href="#eq-black-scholes" class="quarto-xref">Ecuación 1</a>) is a mathematical model that seeks to explain the behavior of financial derivatives, most commonly options.</p>
-</section></section><section class="level2"><h2 id="to-do">To-do<a class="anchor" aria-label="anchor" href="#to-do"></a>
+<p>En la <a href="#fig-puppies" class="quarto-xref">Figura 1</a> puedes ver dos cachorros.</p>
+<p>El modelo de Black-Scholes (<a href="#eq-black-scholes" class="quarto-xref">Ecuación 1</a>) describe el comportamiento de los derivados financieros, en particular de las opciones.</p>
+</section></section><section class="level2"><h2 id="lista-de-comprobación">Lista de comprobación<a class="anchor" aria-label="anchor" href="#lista-de-comprobaci%C3%B3n"></a>
 </h2>
 <ul class="task-list">
-<li><label><input type="checkbox">Code annotations</label></li>
-<li><label><input type="checkbox">Tabsets</label></li>
-<li><label><input type="checkbox" checked>Citations</label></li>
-<li><label><input type="checkbox" checked>Task lists</label></li>
-<li><label><input type="checkbox" checked>Figures</label></li>
-<li><label><input type="checkbox" checked>Equations</label></li>
-<li><label><input type="checkbox" checked>Cross-references</label></li>
-<li><label><input type="checkbox" checked>Footnotes</label></li>
-<li><label><input type="checkbox" checked>Callouts</label></li>
+<li><label><input type="checkbox">Anotaciones de código</label></li>
+<li><label><input type="checkbox">Grupos de pestañas</label></li>
+<li><label><input type="checkbox" checked>Citas</label></li>
+<li><label><input type="checkbox" checked>Listas de tareas</label></li>
+<li><label><input type="checkbox" checked>Figuras</label></li>
+<li><label><input type="checkbox" checked>Ecuaciones</label></li>
+<li><label><input type="checkbox" checked>Referencias cruzadas</label></li>
+<li><label><input type="checkbox" checked>Notas al pie</label></li>
+<li><label><input type="checkbox" checked>Recuadros en HTML</label></li>
 </ul></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);

@@ -240,91 +240,97 @@ Consulta las descargas de paquetes de **rOpenSpain**.
   Resumen de descargas de paquetes de rOpenSpain en CRAN y Posit Package
   Manager.
 
-### Ejemplos precomputados
+### Ejemplos precalculados
 
-Artículos de ejemplo para comprobar viñetas precomputadas en **R
-Markdown** y **Quarto**.
+Comprueba cómo se muestran las viñetas precalculadas de **R Markdown** y
+**Quarto**.
 
-- [Precomputed R Markdown
-  vignette](https://ropenspain.github.io/rostemplate/articles/precompute.md):
+- [Viñeta precalculada de R
+  Markdown](https://ropenspain.github.io/rostemplate/articles/precompute.md):
 
-  Check how pkgdown handles a precomputed R Markdown vignette.
+  Comprueba cómo procesa pkgdown una viñeta precalculada de R Markdown.
 
-- [Precomputed Quarto
-  vignette](https://ropenspain.github.io/rostemplate/articles/precompute-quarto.md):
+- [Viñeta precalculada de
+  Quarto](https://ropenspain.github.io/rostemplate/articles/precompute-quarto.md):
 
-  Check how pkgdown handles a precomputed Quarto vignette.
+  Comprueba cómo procesa pkgdown una viñeta precalculada de Quarto.
 
 ### Menú de pruebas
 
 Artículos de prueba para comprobar el menú de navegación.
 
-- [ggplot2
-  example](https://ropenspain.github.io/rostemplate/articles/menu/ggplot2.md):
+- [Ejemplo de
+  ggplot2](https://ropenspain.github.io/rostemplate/articles/menu/ggplot2.md):
 
-  Check how pkgdown renders ggplot2 figures in article pages.
+  Comprueba cómo muestra pkgdown los gráficos de ggplot2 en los
+  artículos.
 
-- [Testing syntax
-  highlighter](https://ropenspain.github.io/rostemplate/articles/menu/highlight.md):
+- [Prueba de resaltado de
+  sintaxis](https://ropenspain.github.io/rostemplate/articles/menu/highlight.md):
 
-  Check how pkgdown highlights R code blocks and inline syntax.
+  Comprueba cómo resalta pkgdown el código de R en bloques y en línea.
 
 ### Pruebas de renderizado
 
 Comprueba bloques de código, figuras, tablas, widgets y otros elementos
-de **R Markdown** en **pkgdown**.
+de **R Markdown** y **Quarto** en **pkgdown**.
 
-- [Bullets](https://ropenspain.github.io/rostemplate/articles/test/bullets.md):
+- [Listas con
+  viñetas](https://ropenspain.github.io/rostemplate/articles/test/bullets.md):
 
-  Check list rendering, spacing and nested bullet styles.
+  Comprueba el aspecto de las listas, el espaciado y las viñetas
+  anidadas.
 
-- [Code](https://ropenspain.github.io/rostemplate/articles/test/code.md):
+- [Código](https://ropenspain.github.io/rostemplate/articles/test/code.md):
 
-  Check code blocks, copy buttons and package code rendering.
+  Comprueba los bloques de código, los botones de copia y el código del
+  paquete.
 
-- [Leaflet
-  example](https://ropenspain.github.io/rostemplate/articles/test/leaflet.md):
+- [Ejemplo de
+  leaflet](https://ropenspain.github.io/rostemplate/articles/test/leaflet.md):
 
-  Check how **pkgdown** styles **leaflet** widgets in articles.
+  Comprueba qué estilos aplica **pkgdown** a los mapas de **leaflet**.
 
-- [Long table of
-  contents](https://ropenspain.github.io/rostemplate/articles/test/long-toc.md):
+- [Índice
+  extenso](https://ropenspain.github.io/rostemplate/articles/test/long-toc.md):
 
-  Check navigation and layout behavior for long article tables of
-  contents.
+  Comprueba la navegación y el diseño de los artículos con índices
+  extensos.
 
-- [Reactable
-  example](https://ropenspain.github.io/rostemplate/articles/test/reactable.md):
+- [Ejemplo de
+  reactable](https://ropenspain.github.io/rostemplate/articles/test/reactable.md):
 
-  Check reactable widgets and table styling inside pkgdown articles.
+  Comprueba el aspecto de las tablas interactivas de reactable en
+  pkgdown.
 
-- [Output
-  rendering](https://ropenspain.github.io/rostemplate/articles/test/rendering.md):
+- [Presentación de
+  resultados](https://ropenspain.github.io/rostemplate/articles/test/rendering.md):
 
-  Check rendered output blocks, metadata display and article layout.
+  Comprueba los bloques de resultados, los metadatos y el diseño del
+  artículo.
 
-- [A short
-  page](https://ropenspain.github.io/rostemplate/articles/test/short.md):
+- [Una página
+  breve](https://ropenspain.github.io/rostemplate/articles/test/short.md):
 
-  Check footer placement on short article pages.
+  Comprueba la posición del pie de página en artículos breves.
 
-- [HTML
-  widgets](https://ropenspain.github.io/rostemplate/articles/test/widgets.md):
+- [Widgets
+  HTML](https://ropenspain.github.io/rostemplate/articles/test/widgets.md):
 
-  Check HTML widget rendering and layout inside pkgdown articles.
+  Comprueba el aspecto y la disposición de los widgets HTML en pkgdown.
 
 ### Pruebas de Quarto
 
 Comprueba las funciones de **Quarto** y su integración con **pkgdown**.
 
-- [Quarto
-  vignettes](https://ropenspain.github.io/rostemplate/articles/test-quarto.md):
+- [Viñetas de
+  Quarto](https://ropenspain.github.io/rostemplate/articles/test-quarto.md):
 
-  Learn how **pkgdown** works with Quarto vignettes, including currently
-  supported features and known limitations.
+  Descubre cómo procesa **pkgdown** las viñetas de **Quarto**, qué
+  funciones admite y qué limitaciones tiene.
 
-- [Quarto
-  features](https://ropenspain.github.io/rostemplate/articles/test/quarto-features.md):
+- [Funciones de
+  Quarto](https://ropenspain.github.io/rostemplate/articles/test/quarto-features.md):
 
-  Check Quarto-specific article features such as citations and
-  shortcodes.
+  Comprueba las citas y los códigos abreviados de Quarto en los
+  artículos.

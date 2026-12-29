@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Code • rostemplate</title>
+<title>Código • rostemplate</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
@@ -16,10 +16,10 @@
 <script src="../../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../../deps/Roboto-0.5.0/font.css" rel="stylesheet">
 <link href="../../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../../deps/headroom-0.11.0/headroom.min.js"></script><script src="../../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../../deps/search-1.0.0/fuse.min.js"></script><script src="../../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../../pkgdown.js"></script><meta property="og:title" content="Code">
-<meta name="description" content="Check code blocks, copy buttons and package code rendering.
+<script src="../../deps/headroom-0.11.0/headroom.min.js"></script><script src="../../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../../deps/search-1.0.0/fuse.min.js"></script><script src="../../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../../pkgdown.js"></script><meta property="og:title" content="Código">
+<meta name="description" content="Comprueba los bloques de código, los botones de copia y el código del paquete.
 ">
-<meta property="og:description" content="Check code blocks, copy buttons and package code rendering.
+<meta property="og:description" content="Comprueba los bloques de código, los botones de copia y el código del paquete.
 ">
 <meta property="og:image" content="https://ropenspain.github.io/rostemplate/logo.png">
 <meta property="og:image:alt" content="Logo de rOpenSpain">
@@ -55,8 +55,8 @@
     <li><a class="dropdown-item" href="../../articles/descargas.html">Descargas de paquetes de rOpenSpain</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Menú de pruebas</h6></li>
-    <li><a class="dropdown-item" href="../../articles/menu/ggplot2.html">ggplot2 example</a></li>
-    <li><a class="dropdown-item" href="../../articles/menu/highlight.html">Testing syntax highlighter</a></li>
+    <li><a class="dropdown-item" href="../../articles/menu/ggplot2.html">Ejemplo de ggplot2</a></li>
+    <li><a class="dropdown-item" href="../../articles/menu/highlight.html">Prueba de resaltado de sintaxis</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../../articles/index.html">Más artículos...</a></li>
   </ul>
@@ -88,7 +88,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../../logo.png" class="logo" alt=""><h1>Code</h1>
+      <img src="../../logo.png" class="logo" alt=""><h1>Código</h1>
             
       
       <small class="dont-index">Código: <a href="https://github.com/ropenspain/rostemplate/blob/main/vignettes/test/code.Rmd" class="external-link"><code>vignettes/test/code.Rmd</code></a></small>
@@ -97,19 +97,20 @@
 
     
     
-<p>This article checks how code blocks render in the template.</p>
-<p>The following code block is used as a long syntax highlighting
-fixture.</p>
+<p>Este artículo muestra cómo presenta la plantilla los bloques de
+código.</p>
+<p>El siguiente bloque permite probar el resaltado de sintaxis en código
+extenso.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">render_rmarkdown</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">pkg</span>, <span class="va">input</span>, <span class="va">output</span>, <span class="va">...</span>, <span class="va">copy_images</span> <span class="op">=</span> <span class="cn">TRUE</span>, <span class="va">quiet</span> <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">input_path</span> <span class="op">&lt;-</span> <span class="fu">path_abs</span><span class="op">(</span><span class="va">input</span>, <span class="va">pkg</span><span class="op">$</span><span class="va">src_path</span><span class="op">)</span></span>
 <span>  <span class="va">output_path</span> <span class="op">&lt;-</span> <span class="fu">path_abs</span><span class="op">(</span><span class="va">output</span>, <span class="va">pkg</span><span class="op">$</span><span class="va">dst_path</span><span class="op">)</span></span>
 <span></span>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu">file_exists</span><span class="op">(</span><span class="va">input_path</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="kw"><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop</a></span><span class="op">(</span><span class="st">"Can't find "</span>, <span class="fu">src_path</span><span class="op">(</span><span class="va">input</span><span class="op">)</span>, call. <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span>    <span class="kw"><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop</a></span><span class="op">(</span><span class="st">"No se encuentra "</span>, <span class="fu">src_path</span><span class="op">(</span><span class="va">input</span><span class="op">)</span>, call. <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
 <span></span>
-<span>  <span class="fu">cat_line</span><span class="op">(</span><span class="st">"Reading "</span>, <span class="fu">src_path</span><span class="op">(</span><span class="va">input</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu">cat_line</span><span class="op">(</span><span class="st">"Leyendo "</span>, <span class="fu">src_path</span><span class="op">(</span><span class="va">input</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="va">digest</span> <span class="op">&lt;-</span> <span class="fu">file_digest</span><span class="op">(</span><span class="va">output_path</span><span class="op">)</span></span>
 <span></span>
 <span>  <span class="va">args</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
@@ -137,10 +138,10 @@ fixture.</p>
 <span>      <span class="op">)</span></span>
 <span>    <span class="op">)</span>,</span>
 <span>    error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">cnd</span><span class="op">)</span> <span class="op">{</span></span>
-<span>      <span class="fu">rule</span><span class="op">(</span><span class="st">"RMarkdown error"</span><span class="op">)</span></span>
+<span>      <span class="fu">rule</span><span class="op">(</span><span class="st">"Error de R Markdown"</span><span class="op">)</span></span>
 <span>      <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">gsub</a></span><span class="op">(</span><span class="st">"\r"</span>, <span class="st">""</span>, <span class="va">cnd</span><span class="op">$</span><span class="va">stderr</span>, fixed <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span>      <span class="fu">rule</span><span class="op">(</span><span class="op">)</span></span>
-<span>      <span class="fu">abort</span><span class="op">(</span><span class="st">"Failed to render RMarkdown"</span>, parent <span class="op">=</span> <span class="va">cnd</span><span class="op">)</span></span>
+<span>      <span class="fu">abort</span><span class="op">(</span><span class="st">"No se pudo procesar el archivo de R Markdown"</span>, parent <span class="op">=</span> <span class="va">cnd</span><span class="op">)</span></span>
 <span>    <span class="op">}</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
@@ -153,20 +154,20 @@ fixture.</p>
 <span>    <span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="va">digest</span> <span class="op">!=</span> <span class="fu">file_digest</span><span class="op">(</span><span class="va">output_path</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="fu">cat_line</span><span class="op">(</span><span class="st">"Writing "</span>, <span class="fu">dst_path</span><span class="op">(</span><span class="va">output</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="fu">cat_line</span><span class="op">(</span><span class="st">"Escribiendo "</span>, <span class="fu">dst_path</span><span class="op">(</span><span class="va">output</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
 <span></span>
-<span>  <span class="co"># Copy images needed by the document.</span></span>
+<span>  <span class="co"># Copia las imágenes que necesita el documento.</span></span>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="va">copy_images</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="va">ext</span> <span class="op">&lt;-</span> <span class="fu">rmarkdown</span><span class="fu">::</span><span class="fu"><a href="https://pkgs.rstudio.com/rmarkdown/reference/find_external_resources.html" class="external-link">find_external_resources</a></span><span class="op">(</span><span class="va">input_path</span><span class="op">)</span></span>
 <span></span>
-<span>    <span class="co"># Copy web resources and explicit files beneath vignettes/.</span></span>
+<span>    <span class="co"># Copia los recursos web y los archivos indicados en vignettes/.</span></span>
 <span>    <span class="va">is_child</span> <span class="op">&lt;-</span> <span class="fu">path_has_parent</span><span class="op">(</span><span class="va">ext</span><span class="op">$</span><span class="va">path</span>, <span class="st">"."</span><span class="op">)</span></span>
 <span>    <span class="va">ext_path</span> <span class="op">&lt;-</span> <span class="va">ext</span><span class="op">$</span><span class="va">path</span><span class="op">[</span><span class="op">(</span><span class="va">ext</span><span class="op">$</span><span class="va">web</span> <span class="op">|</span> <span class="va">ext</span><span class="op">$</span><span class="va">explicit</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">is_child</span><span class="op">]</span></span>
 <span></span>
 <span>    <span class="va">src</span> <span class="op">&lt;-</span> <span class="fu">path</span><span class="op">(</span><span class="fu">path_dir</span><span class="op">(</span><span class="va">input_path</span><span class="op">)</span>, <span class="va">ext_path</span><span class="op">)</span></span>
 <span>    <span class="va">dst</span> <span class="op">&lt;-</span> <span class="fu">path</span><span class="op">(</span><span class="fu">path_dir</span><span class="op">(</span><span class="va">output_path</span><span class="op">)</span>, <span class="va">ext_path</span><span class="op">)</span></span>
-<span>    <span class="co"># Make sure destination paths exist before copying files there.</span></span>
+<span>    <span class="co"># Crea las carpetas de destino antes de copiar los archivos.</span></span>
 <span>    <span class="fu">dir_create</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu">path_dir</span><span class="op">(</span><span class="va">dst</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span>    <span class="fu">file_copy</span><span class="op">(</span><span class="va">src</span>, <span class="va">dst</span>, overwrite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
