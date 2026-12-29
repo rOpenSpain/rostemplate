@@ -1,7 +1,7 @@
 ---
 title: "Leaflet example"
 description: >
-  Check **leaflet** widgets styling inside **pkgdown** articles.
+  Check how **pkgdown** styles **leaflet** widgets in articles.
 ---
 
 ```{r}

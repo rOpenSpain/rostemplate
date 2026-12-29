@@ -20,9 +20,9 @@ efectos secundarios.
 Esta función envuelve \code{\link[pkgdown:build_site]{pkgdown::build_site()}}.
 }
 \details{
-La única diferencia con \code{\link[pkgdown:build_site]{pkgdown::build_site()}} es que te recuerda los pasos
-a seguir para configurar \pkg{rostemplate} y pide confirmación antes de
-ejecutar \code{\link[pkgdown:build_site]{pkgdown::build_site()}}. El resultado se genera en la carpeta
+Esta función crea o actualiza \code{.Rbuildignore} antes de pedirte que confirmes
+la configuración de \verb{_pkgdown.yml}. Si confirmas, ejecuta
+\code{\link[pkgdown:build_site]{pkgdown::build_site()}}. Por defecto, el sitio se genera en la carpeta
 \code{docs}.
 
 A diferencia de \code{\link[=ros_actions_pkgdown_branch]{ros_actions_pkgdown_branch()}}, este proceso se ejecuta de

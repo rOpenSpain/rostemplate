@@ -3,9 +3,9 @@
 #' Esta función envuelve [pkgdown::build_site()].
 #'
 #' @details
-#' La única diferencia con [pkgdown::build_site()] es que te recuerda los pasos
-#' a seguir para configurar \pkg{rostemplate} y pide confirmación antes de
-#' ejecutar [pkgdown::build_site()]. El resultado se genera en la carpeta
+#' Esta función crea o actualiza `.Rbuildignore` antes de pedirte que confirmes
+#' la configuración de `_pkgdown.yml`. Si confirmas, ejecuta
+#' [pkgdown::build_site()]. Por defecto, el sitio se genera en la carpeta
 #' `docs`.
 #'
 #' A diferencia de [ros_actions_pkgdown_branch()], este proceso se ejecuta de
@@ -61,6 +61,12 @@ ros_build <- function(pkg = ".", ...) {
   invisible()
 }
 
+#' Genera el sitio con [pkgdown::build_site()]
+#'
+#' Permite sustituir la llamada a \CRANpkg{pkgdown} en las pruebas.
+#'
+#' @inheritParams ros_build
+#' @noRd
 ros_pkgdown_build_site <- function(pkg = ".", ...) {
   pkgdown::build_site(pkg = pkg, ...) # nocov
 }

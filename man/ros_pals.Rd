@@ -21,7 +21,9 @@ ros_qualitative_pal(n = 6, alpha = 0.9, rev = FALSE)
 ros_metro_madrid_pal(n = 4, alpha = 0.9, rev = FALSE)
 }
 \arguments{
-\item{n}{Número de colores.}
+\item{n}{Número de colores solicitados. Si \code{n} supera 12,
+\code{ros_metro_madrid_pal()} emite una advertencia y devuelve los 12 colores
+disponibles.}
 
 \item{alpha}{Valor alfa (transparencia) de los colores. \code{alpha = 1} es opaco
 y \code{alpha = 0} es totalmente transparente.}

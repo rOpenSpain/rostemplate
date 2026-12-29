@@ -2,7 +2,9 @@
 #'
 #' Paletas de colores basadas en el tema de **rOpenSpain**.
 #'
-#' @param n Número de colores.
+#' @param n Número de colores solicitados. Si `n` supera 12,
+#'   `ros_metro_madrid_pal()` emite una advertencia y devuelve los 12 colores
+#'   disponibles.
 #' @param alpha Valor alfa (transparencia) de los colores. `alpha = 1` es opaco
 #'   y `alpha = 0` es totalmente transparente.
 #' @param rev Valor lógico. Si es `TRUE`, devuelve los colores en orden inverso.

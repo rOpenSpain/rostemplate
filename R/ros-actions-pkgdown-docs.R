@@ -15,7 +15,9 @@
 #' [pkgdown::build_site()] para las opciones de generación.
 #'
 #' @param pkg Ruta a la raíz del paquete.
-#' @param overwrite Sobrescribe el flujo de trabajo si ya está instalado.
+#' @param overwrite Si es `TRUE`, reemplaza el archivo del flujo de trabajo
+#'   si ya existe. Incluso si es `FALSE`, la función puede actualizar
+#'   `.Rbuildignore` y `.github/.gitignore`.
 #'
 #' @returns Devuelve [NULL][base::NULL] de forma invisible. Se llama por sus
 #'   efectos secundarios.

@@ -2,7 +2,7 @@
 #'
 #' El flujo de trabajo de GitHub Actions creado ejecuta `R CMD check` para tu
 #' paquete. La configuración por defecto ejecuta la comprobación el día 1 de
-#' cada mes a las 08:30.
+#' cada mes a las 08:30 UTC.
 #'
 #' @details
 #' Consulta cómo configurar la ejecución programada en el siguiente enlace:
@@ -12,8 +12,8 @@
 #' "actions/reference/events-that-trigger-workflows#schedule>"))
 #' ```
 #'
-#' La configuración por defecto es `"30 08 1 * *"` ("a las 08:30 del día 1 de
-#' cada mes").
+#' La configuración por defecto es `"30 08 1 * *"` (el día 1 de cada
+#' mes a las 08:30 UTC).
 #'
 #' Usa [crontab.guru](https://crontab.guru/#30_08_1_*_*) para crear tu propia
 #' configuración cron.

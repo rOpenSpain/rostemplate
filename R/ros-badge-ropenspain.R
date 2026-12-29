@@ -49,7 +49,7 @@ ros_badge_ropenspain <- function(install = TRUE) {
     # nocov end
   } else {
     cli::cli_inform(c(
-      "i" = "URL de la insignia:",
+      "i" = "C\u00f3digo Markdown de la insignia:",
       "*" = paste0("[![rOS-badge](", badge, ")](", href, ")")
     ))
   }

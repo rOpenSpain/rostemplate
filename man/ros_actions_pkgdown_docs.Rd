@@ -10,7 +10,9 @@ ros_actions_pkgdown_docs(pkg = ".", overwrite = TRUE)
 \arguments{
 \item{pkg}{Ruta a la raíz del paquete.}
 
-\item{overwrite}{Sobrescribe el flujo de trabajo si ya está instalado.}
+\item{overwrite}{Si es \code{TRUE}, reemplaza el archivo del flujo de trabajo
+si ya existe. Incluso si es \code{FALSE}, la función puede actualizar
+\code{.Rbuildignore} y \code{.github/.gitignore}.}
 }
 \value{
 Devuelve \link[base:NULL]{NULL} de forma invisible. Se llama por sus

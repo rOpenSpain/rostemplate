@@ -10,7 +10,9 @@ ros_actions_check_cron(pkg = ".", overwrite = TRUE)
 \arguments{
 \item{pkg}{Ruta a la raíz del paquete.}
 
-\item{overwrite}{Sobrescribe el flujo de trabajo si ya está instalado.}
+\item{overwrite}{Si es \code{TRUE}, reemplaza el archivo del flujo de trabajo
+si ya existe. Incluso si es \code{FALSE}, la función puede actualizar
+\code{.Rbuildignore} y \code{.github/.gitignore}.}
 }
 \value{
 Devuelve \link[base:NULL]{NULL} de forma invisible. Se llama por sus
@@ -19,15 +21,15 @@ efectos secundarios.
 \description{
 El flujo de trabajo de GitHub Actions creado ejecuta \verb{R CMD check} para tu
 paquete. La configuración por defecto ejecuta la comprobación el día 1 de
-cada mes a las 08:30.
+cada mes a las 08:30 UTC.
 }
 \details{
 Consulta cómo configurar la ejecución programada en el siguiente enlace:
 
 \url{https://docs.github.com/en/free-pro-team@latest/actions/reference/events-that-trigger-workflows#schedule}
 
-La configuración por defecto es \code{"30 08 1 * *"} ("a las 08:30 del día 1 de
-cada mes").
+La configuración por defecto es \code{"30 08 1 * *"} (el día 1 de cada
+mes a las 08:30 UTC).
 
 Usa \href{https://crontab.guru/#30_08_1_*_*}{crontab.guru} para crear tu propia
 configuración cron.

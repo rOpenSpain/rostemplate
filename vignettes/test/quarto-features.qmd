@@ -231,10 +231,9 @@ Here is a footnote reference[^1] and another.[^2]
 
 This paragraph is not part of the footnote because it is not indented.
 
-Here is an inline note.[^3]
+Here is another numbered footnote.[^3]
 
-[^3]: Inline notes are easier to write, since you do not have to pick an
-    identifier and move down to type the note.
+[^3]: This note is defined separately from its reference.
 
 ## Equations
 
