@@ -42,7 +42,9 @@ stats <- download_prepare(
 )
 dwn <- stats$daily
 fechas <- stats$dates
-report_date <- max(dwn$date) + 1
+# La fecha más reciente puede contener ceros provisionales de cranlogs.
+report_date <- max(dwn$date)
+dwn <- filter(dwn, date < report_date)
 
 # Agrupa por mes.
 library(lubridate)
@@ -66,7 +68,8 @@ dwn_m$package <- factor(dwn_m$package, levels = unique(fact))
 ```
 
 Los datos abarcan desde 2016 hasta el `r format(report_date - 1, "%Y-%m-%d")`.
-Se incluyen paquetes activos y archivados. El mes en curso puede estar incompleto.
+Se deja un día adicional de margen para la actualización de cranlogs.
+Se incluyen paquetes activos y archivados. El último mes puede estar incompleto.
 
 `r if (length(stats$unpublished)) paste("Sin publicaciones detectadas en CRAN:", paste(stats$unpublished, collapse = ", "))`
 
