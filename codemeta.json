@@ -229,7 +229,7 @@
   },
   "isPartOf": "https://ropenspain.es/",
   "keywords": ["github-actions", "pkgdown", "pkgdown-template", "r", "r-package", "ropenspain", "rstats"],
-  "fileSize": "675.616KB",
+  "fileSize": "676.979KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",
