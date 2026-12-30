@@ -7,9 +7,9 @@
 Descargas de paquetes de [rOpenSpain](https://ropenspain.es/) desde
 CRAN.
 
-Los datos abarcan desde 2016 hasta el 2026-12-28. Se deja un día
-adicional de margen para la actualización de cranlogs. Se incluyen
-paquetes activos y archivados. El último mes puede estar incompleto.
+Descargas del [espejo de CRAN de RStudio](https://cranlogs.r-pkg.org/)
+desde 2016 hasta el 2026-12-28. Se muestran paquetes activos en CRAN. El
+último mes puede estar incompleto.
 
 Sin publicaciones detectadas en CRAN: BOE, caRtociudad, CatastRoEus,
 CatastRoNav, comidistar, enseResp, INEbaseR, istacbaser,
@@ -35,11 +35,17 @@ tendencia.](descargas_files/figure-html/unnamed-chunk-4-1.png)
 
 ### Datos sobre descargas
 
+Medias diarias del historial disponible. El total promedia las descargas
+diarias conjuntas.
+
+## Historial de paquetes archivados
+
+No hay paquetes archivados con datos de descargas en este catálogo.
+
+Descargas acumuladas de paquetes archivados, excluidas de los totales
+principales.
+
 ## En Posit Package Manager
 
 Metadatos de paquetes de [rOpenSpain](https://ropenspain.es/) desde
 [**Posit Package Manager**](https://packagemanager.posit.co/client/#/).
-
-Los recuentos de descargas de Posit no se muestran porque el endpoint de
-metadatos no proporciona un período de medición verificado. La tabla
-conserva los metadatos de los paquetes activos en CRAN.
