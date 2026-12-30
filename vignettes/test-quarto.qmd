@@ -41,9 +41,9 @@ el parámetro `install-quarto` para obtener más información.
 
 ## Limitaciones
 
--   Los recuadros del artículo «Funciones de Quarto» usan HTML explícito.
-    Consulta la incidencia sobre los recuadros nativos de **Quarto**
-    (<https://github.com/quarto-dev/quarto-cli/issues/9963>).
+-   Los recuadros de `test/quarto-features.qmd` usan HTML explícito para
+    comprobar los estilos de la plantilla. No prueban la conversión de
+    recuadros nativos de **Quarto**.
 
 -   **pkgdown** espera que uses el [formato de viñeta de **Quarto**](https://quarto-dev.github.io/quarto-r/articles/hello.html)
     o un formato HTML con
@@ -85,9 +85,9 @@ plot(1:3)
 ### Figuras
 
 ::: {#fig-puppies layout-ncol="2"}
-![Boceto de un cachorro de pitbull](pitbull.jpg){#fig-pitbull}
+![Boceto de un cachorro de pitbull](pitbull.jpg){#fig-pitbull fig-alt="Boceto en blanco y negro de un cachorro de pitbull sentado de frente, con la cabeza inclinada, las orejas caídas y los ojos grandes."}
 
-![Boceto de un cachorro de shar pei](shar-pei.jpg){#fig-shar-pei}
+![Boceto de un cachorro de shar pei](shar-pei.jpg){#fig-shar-pei fig-alt="Boceto en blanco y negro de un cachorro de shar pei sentado de frente, con pliegues profundos en la frente, las mejillas, el pecho y las patas."}
 
 Dos cachorros
 :::
@@ -96,7 +96,7 @@ Dos cachorros
 
 $$
 \frac{\partial \mathrm C}{ \partial \mathrm t } + \frac{1}{2}\sigma^{2} \mathrm S^{2}
-\frac{\partial^{2} \mathrm C}{\partial \mathrm C^2}
+\frac{\partial^{2} \mathrm C}{\partial \mathrm S^2}
   + \mathrm r \mathrm S \frac{\partial \mathrm C}{\partial \mathrm S}\ =
   \mathrm r \mathrm C
 $$ {#eq-black-scholes}
@@ -118,4 +118,4 @@ de los derivados financieros, en particular de las opciones.
 -   [x] Ecuaciones
 -   [x] Referencias cruzadas
 -   [x] Notas al pie
--   [x] Recuadros en HTML
+-   [x] Estilos de recuadros en HTML

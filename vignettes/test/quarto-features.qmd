@@ -1,7 +1,7 @@
 ---
 title: Funciones de Quarto
 description: >
-  Comprueba las citas y los códigos abreviados de Quarto en los artículos.
+  Comprueba funciones de **Quarto**, como las citas y los códigos abreviados.
 subtitle: Ejemplo de códigos abreviados
 output: html
 knitr:
@@ -39,6 +39,9 @@ plt.show()
 ```
 
 ## Recuadros
+
+Estos ejemplos usan HTML explícito para comprobar los estilos de la plantilla.
+No dependen de la conversión de recuadros nativos de **Quarto**.
 
 ```{=html}
 <div class="callout callout-style-default callout-note callout-titled">
@@ -81,8 +84,8 @@ Los recuadros permiten destacar información, como esta advertencia.
 <div class="callout-body-container callout-body">
 ```
 
-Por defecto, el título indica el tipo de recuadro (nota, advertencia,
-importante, consejo o precaución).
+El título HTML coincide con el tipo de recuadro: nota, advertencia, importante,
+consejo o precaución.
 
 ```{=html}
 </div>
@@ -98,7 +101,7 @@ importante, consejo o precaución).
 <div class="callout-body-container callout-body">
 ```
 
-Este recuadro tiene un título personalizado. El título es opcional.
+Este recuadro HTML usa un título personalizado. También puede omitir el título.
 
 ```{=html}
 </div>
@@ -182,21 +185,21 @@ diffviewer::visual_diff(path1, path2)
 
 ## Listas
 
--   Elemento 2
+-   Elemento 2.
 
-    Continuación (sangría de cuatro espacios)
+    Esta continuación tiene una sangría de cuatro espacios.
 
 Otro ejemplo.
 
-1.  Lista numerada
+1.  Lista numerada.
 
-2.  Elemento 2
+2.  Elemento 2.
 
     ``` python
     print("¡Hola, mundo!")
     ```
 
-    A.  Elemento 1 del tercer nivel
+    A.  Elemento 1 del tercer nivel.
 
 Una lista de tareas.
 
@@ -207,7 +210,7 @@ Una definición.
 
 Término
 
-:   Definición
+:   Definición.
 
 ## Notas al pie
 
@@ -295,9 +298,9 @@ El resultado de esa celda de código en línea es {{< contents a-span >}}.
 ## Figuras
 
 :::: {#fig-puppies layout="[[50,50], [100]]"}
-![Boceto de un cachorro de pitbull](pitbull.jpg){#fig-pitbull}
+![Boceto de un cachorro de pitbull](pitbull.jpg){#fig-pitbull fig-alt="Boceto en blanco y negro de un cachorro de pitbull sentado de frente, con la cabeza inclinada, las orejas caídas y los ojos grandes."}
 
-![Boceto de un cachorro de shar pei](shar-pei.jpg){#fig-shar-pei}
+![Boceto de un cachorro de shar pei](shar-pei.jpg){#fig-shar-pei fig-alt="Boceto en blanco y negro de un cachorro de shar pei sentado de frente, con pliegues profundos en la frente, las mejillas, el pecho y las patas."}
 
 ::: {#fig-placeholder}
 {{< placeholder 1000 200>}}

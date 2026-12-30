@@ -1,6 +1,8 @@
 ---
 title: "Descargas de paquetes de rOpenSpain"
-description: "Resumen de descargas de paquetes de rOpenSpain en CRAN y Posit Package Manager."
+resource_files:
+  - _download-data.R
+description: "Descargas desde CRAN y metadatos de Posit Package Manager para paquetes de rOpenSpain."
 ---
 
 *Fecha de actualización: `r format(Sys.Date(),"%d %b %Y")`*
@@ -32,94 +34,22 @@ library(dplyr)
 library(tidyverse)
 library(rostemplate)
 
-Sys.setenv("R_CRAN_WEB" = "https://cloud.r-project.org")
-options(download.file.method = if (.Platform$OS.type == "windows") {
-  "wininet"
-} else {
-  getOption("download.file.method")
-})
-
-read_json_url <- function(url) {
-  tmp <- tempfile(fileext = ".json")
-  api_res <- suppressWarnings(try(download.file(
-    url,
-    tmp,
-    mode = "wb",
-    quiet = TRUE
-  ), silent = TRUE))
-
-  if (inherits(api_res, "try-error")) {
-    return(NULL)
-  }
-
-  jsonlite::read_json(tmp)
-}
-
-crandb <- rownames(available.packages(repos = Sys.getenv("R_CRAN_WEB")))
-
-
-mypaks <- read_json_url(
-  paste0(
-    "https://raw.githubusercontent.com/rOpenSpain/rOpenSpain.",
-    "r-universe.dev/master/packages.json"
-  )
+download_language <- "es"
+source("_download-data.R", local = TRUE)
+stats <- download_prepare(
+  "https://raw.githubusercontent.com/rOpenSpain/rOpenSpain.r-universe.dev/master/packages.json",
+  "ropenspain"
 )
-
-mypaks <- mypaks |>
-  lapply(function(x) {
-    x[["package"]]
-  }) |>
-  unlist() |>
-  unique()
-
-# Paquetes en CRAN
-mypaks <- mypaks[mypaks %in% crandb]
-
-dwn <- lapply(mypaks, cranlogs::cran_downloads, from = "2016-01-01")
-dwn <- dwn |>
-  bind_rows() |>
-  as_tibble()
-
-# Fecha de publicación inicial en CRAN
-
-first_date_on_cran <- function(pkg) {
-  all <- pkgsearch::cran_package_history(pkg)
-
-  d <- all |>
-    select(`Date/Publication`) |>
-    slice_head(n = 1) |>
-    pull() |>
-    as.Date()
-
-  lv <- all |>
-    select(`Date/Publication`) |>
-    slice_tail(n = 1) |>
-    pull() |>
-    as.Date()
-
-  df <- tibble(package = pkg, date = d, lv = lv)
-  return(df)
-}
-
-fechas <- lapply(unique(dwn$package), first_date_on_cran) |>
-  bind_rows()
-
-fechas_cran <- fechas |>
-  select(package, d_cran = date)
-
-dwn <- dwn |>
-  left_join(fechas_cran) |>
-  filter(date >= d_cran) |>
-  select(-d_cran) |>
-  tidyr::replace_na(list(count = 0)) |>
-  filter(date < Sys.Date())
+dwn <- stats$daily
+fechas <- stats$dates
+report_date <- max(dwn$date) + 1
 
 # Agrupa por mes.
 library(lubridate)
 
 
 dwn_m <- dwn |>
-  mutate(m = lubridate::ceiling_date(dwn$date, "month") - 1) |>
+  mutate(m = lubridate::floor_date(date, "month")) |>
   group_by(package, m) |>
   summarise(downloads = sum(count))
 
@@ -134,6 +64,13 @@ fact <- dwn_m |>
 
 dwn_m$package <- factor(dwn_m$package, levels = unique(fact))
 ```
+
+Los datos abarcan desde 2016 hasta el `r format(report_date - 1, "%Y-%m-%d")`.
+Se incluyen paquetes activos y archivados; el mes en curso puede estar incompleto.
+
+`r if (length(stats$unpublished)) paste("Sin publicaciones detectadas en CRAN:", paste(stats$unpublished, collapse = ", "))`
+
+`r paste(download_state$notes, collapse = "; ")`
 
 ### Historial de descargas
 
@@ -175,11 +112,11 @@ ggplot(dwn_m, aes(x = m)) +
 #|   escala propia para cada panel. El área verde muestra las descargas y
 #|   la curva violeta resume su tendencia.
 # Excluye la semana en curso.
-thisw <- lubridate::ceiling_date(Sys.Date(), "week", week_start = 1)
+thisw <- lubridate::floor_date(report_date, "week", week_start = 1)
 
 dwn_w <- dwn |>
-  filter(date >= (Sys.Date() - years(1))) |>
-  mutate(m = lubridate::ceiling_date(date, "week", week_start = 1)) |>
+  filter(date >= (report_date %m-% years(1))) |>
+  mutate(m = lubridate::floor_date(date, "week", week_start = 1)) |>
   filter(m < thisw) |>
   group_by(package, m) |>
   summarise(downloads = sum(count))
@@ -220,23 +157,23 @@ library(reactable)
 library(htmltools)
 
 lastyear <- dwn |>
-  filter(date >= (Sys.Date() - 365)) |>
+  filter(date >= (report_date %m-% years(1))) |>
   group_by(package) |>
   summarise(last_year = sum(count, na.rm = TRUE))
 
 
 lastmonth <- dwn |>
-  filter(date >= (Sys.Date() - months(1))) |>
+  filter(date >= (report_date %m-% months(1))) |>
   group_by(package) |>
   summarise(last_month = sum(count, na.rm = TRUE))
 
 lastweek <- dwn |>
-  filter(date >= (Sys.Date() - 7)) |>
+  filter(date >= (report_date - 7)) |>
   group_by(package) |>
   summarise(last_week = sum(count, na.rm = TRUE))
 
 last_day <- dwn |>
-  filter(date == max(dwn$date, na.rm = TRUE) - 1) |>
+  filter(date == report_date - 1) |>
   select(package, last_day = count)
 
 avg_daily <- dwn |>
@@ -261,7 +198,8 @@ end <-
 names(end) <- c(
   "paquete",
   "en CRAN desde",
-  "Versión en CRAN",
+  "Última publicación en CRAN",
+  "Estado en CRAN",
   "media diaria", "último día",
   "última semana", "último mes", "último año"
 )
@@ -339,49 +277,21 @@ reactable(
 
 ## En Posit Package Manager
 
-Descargas de paquetes de [rOpenSpain](https://ropenspain.es/) y metadatos desde
+Metadatos de paquetes de [rOpenSpain](https://ropenspain.es/) desde
 [**Posit Package Manager**](https://packagemanager.posit.co/client/#/).
+
+Los recuentos de descargas de Posit no se muestran porque el endpoint de
+metadatos no proporciona un período de medición verificado. La tabla conserva
+los metadatos de los paquetes activos en CRAN.
 
 ```{r}
 #| label: data-posit
 #| echo: false
-res <- lapply(mypaks, function(x) {
-  info <- read_json_url(
-    paste0("https://packagemanager.posit.co/__api__/repos/1/packages/", x)
-  )
-
-  if (is.null(info)) {
-    return(NULL)
-  }
-
-  df_init <- as_tibble(
-    info[c("name", "date_publication", "package_size", "version")]
-  )
-
-  df_prep <- df_init |>
-    mutate(
-      date_in_cran = as.Date(date_publication),
-      psize = paste(round(package_size / (1024^2), 2), "MB"),
-      mdown = as.integer(info$downloads)
-    ) |>
-    select(
-      package = name,
-      lvers = version,
-      date_in_cran, psize, mdown
-    )
-
-
-  df_prep
-})
-
-res_all <- bind_rows(res) |>
-  arrange(desc(mdown))
+res_all <- download_posit(stats$active)
 
 names(res_all) <- c(
-  "paquete", "Última versión", "en CRAN",
-  "Tamaño", "Descargas (último mes)"
+  "paquete", "Última versión", "Fecha de publicación", "Tamaño"
 )
-
 
 reactable(
   res_all,
@@ -411,8 +321,9 @@ reactable(
       align = "left",
       sticky = "left",
       rowHeader = TRUE
-    ),
-    "Descargas (último mes)" = colDef(format = colFormat(separators = TRUE))
+    )
   )
 )
 ```
+
+`r paste(download_state$notes, collapse = "; ")`

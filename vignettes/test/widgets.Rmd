@@ -1,7 +1,7 @@
 ---
 title: "Widgets HTML"
 description: >
-  Comprueba el aspecto y la disposición de los widgets HTML en pkgdown.
+  Comprueba el aspecto y la disposición de los widgets HTML en **pkgdown**.
 ---
 
 ```{r}

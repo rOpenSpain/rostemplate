@@ -1,7 +1,7 @@
 ---
 title: "Ejemplo de ggplot2"
 description: >
-  Comprueba cómo muestra pkgdown los gráficos de ggplot2 en los artículos.
+  Comprueba cómo muestra **pkgdown** los gráficos de **ggplot2** en los artículos.
 ---
 
 ```{r}
@@ -20,7 +20,8 @@ Ejemplo de un gráfico creado con **ggplot2**.
 #| fig.alt: >
 #|   Gráfico de barras del conjunto de datos mpg. El eje horizontal indica
 #|   la clase de vehículo y el vertical, el número de vehículos. Los SUV
-#|   son los más frecuentes y los biplazas, los menos frecuentes.
+#|   son los más frecuentes, con 62 vehículos, y los biplazas, los menos
+#|   frecuentes, con 5.
 #| fig.cap: Número de vehículos por clase.
 library(ggplot2)
 

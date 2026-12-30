@@ -50,9 +50,9 @@ reference:
   - rostemplate-package
 
 articles:
-- title: Uso de la plantilla
+- title: Ejemplo mínimo de la plantilla
   navbar: ~
-  desc: Configura la plantilla de **rOpenSpain** para tu sitio **pkgdown**.
+  desc: Comprueba la carga de **rostemplate** y el renderizado de una viñeta mínima.
   contents:
   - rostemplate
 
@@ -62,32 +62,41 @@ articles:
   contents:
   - articles/descargas
 
-- title: Ejemplos precalculados
+- title: Ejemplos de renderizado
   desc: >
-    Comprueba cómo se muestran las viñetas precalculadas de **R Markdown**
-    y **Quarto**.
+    Compara cómo muestra **pkgdown** las listas, el código y los resultados
+    en páginas de distinta longitud.
   contents:
-  - precompute
-  - precompute-quarto
+  - test/bullets
+  - test/code
+  - test/long-toc
+  - test/rendering
+  - test/short
 
-- title: Menú de pruebas
-  navbar: Menú de pruebas
+- title: Funciones de Quarto
+  navbar: Quarto
   desc: >
-    Artículos de prueba para comprobar el menú de navegación.
-  contents:
-  - starts_with("menu/")
-
-- title: Pruebas de renderizado
-  desc: >
-    Comprueba bloques de código, figuras, tablas, widgets y otros elementos
-    de **R Markdown** y **Quarto** en **pkgdown**.
-  contents:
-  - starts_with("test/")
-  - -starts_with("test/quarto-")
-
-- title: Pruebas de Quarto
-  desc: >
-    Comprueba las funciones de **Quarto** y su integración con **pkgdown**.
+    Explora recuadros, diagramas y ecuaciones en artículos de **Quarto**.
   contents:
   - test-quarto
   - test/quarto-features
+
+- title: Contenido interactivo
+  navbar: Interactivos
+  desc: Prueba mapas, tablas y otros widgets HTML interactivos.
+  contents:
+  - test/leaflet
+  - test/reactable
+  - test/widgets
+
+- title: Ejemplos de navegación
+  navbar: Navegación
+  desc: Comprueba cómo agrupa los artículos el menú de navegación.
+  contents:
+  - starts_with("menu/")
+
+- title: Artículos precalculados
+  navbar: Precalculados
+  desc: Compara resultados precalculados de **R Markdown** y **Quarto**.
+  contents:
+  - starts_with("precompute")

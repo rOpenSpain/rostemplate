@@ -36,7 +36,7 @@ x <- readLines("test.txt")
 x
 ```
 
-![Beicon](bacon.jpg)
+![Primer plano de lonchas de beicon crudo con franjas de carne y grasa.](bacon.jpg)
 
 ## Etiqueta `details`
 
@@ -204,7 +204,7 @@ txt <- "Dentro de details"
 
 </details>
 
-### Crayon
+### Resultados de consola con estilos
 
 ```{r}
 cat(cli::col_red("Texto en rojo"), "\n")
@@ -246,7 +246,7 @@ Algo más de texto.
 
 ## Sección sin numerar {.unnumbered}
 
-Esta sección debería mostrarse sin errores.
+Esta sección debería mostrarse sin numeración.
 
 ## Grupos de pestañas
 
