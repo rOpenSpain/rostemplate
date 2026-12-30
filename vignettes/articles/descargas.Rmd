@@ -66,11 +66,11 @@ dwn_m$package <- factor(dwn_m$package, levels = unique(fact))
 ```
 
 Los datos abarcan desde 2016 hasta el `r format(report_date - 1, "%Y-%m-%d")`.
-Se incluyen paquetes activos y archivados; el mes en curso puede estar incompleto.
+Se incluyen paquetes activos y archivados. El mes en curso puede estar incompleto.
 
 `r if (length(stats$unpublished)) paste("Sin publicaciones detectadas en CRAN:", paste(stats$unpublished, collapse = ", "))`
 
-`r paste(download_state$notes, collapse = "; ")`
+`r paste(download_state$notes, collapse = ". ")`
 
 ### Historial de descargas
 
@@ -326,4 +326,4 @@ reactable(
 )
 ```
 
-`r paste(download_state$notes, collapse = "; ")`
+`r paste(download_state$notes, collapse = ". ")`
