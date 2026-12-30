@@ -52,9 +52,22 @@
     <li><h6 class="dropdown-header" data-toc-skip>Sobre rOpenSpain</h6></li>
     <li><a class="dropdown-item" href="../articles/descargas.html">Descargas de paquetes de rOpenSpain</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Menú de pruebas</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Quarto</h6></li>
+    <li><a class="dropdown-item" href="../articles/test-quarto.html">Viñetas de Quarto</a></li>
+    <li><a class="dropdown-item" href="../articles/test/quarto-features.html">Funciones de Quarto</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Interactivos</h6></li>
+    <li><a class="dropdown-item" href="../articles/test/leaflet.html">Ejemplo de leaflet</a></li>
+    <li><a class="dropdown-item" href="../articles/test/reactable.html">Ejemplo de reactable</a></li>
+    <li><a class="dropdown-item" href="../articles/test/widgets.html">Widgets HTML</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Navegación</h6></li>
     <li><a class="dropdown-item" href="../articles/menu/ggplot2.html">Ejemplo de ggplot2</a></li>
-    <li><a class="dropdown-item" href="../articles/menu/highlight.html">Prueba de resaltado de sintaxis</a></li>
+    <li><a class="dropdown-item" href="../articles/menu/highlight.html">Resaltado de sintaxis</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Precalculados</h6></li>
+    <li><a class="dropdown-item" href="../articles/precompute-quarto.html">Viñeta precalculada de Quarto</a></li>
+    <li><a class="dropdown-item" href="../articles/precompute.html">Viñeta precalculada de R Markdown</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">Más artículos...</a></li>
   </ul>
@@ -108,7 +121,7 @@
 </section></section><section class="level2"><h2 id="limitaciones">Limitaciones<a class="anchor" aria-label="anchor" href="#limitaciones"></a>
 </h2>
 <ul>
-<li><p>Los recuadros del artículo «Funciones de Quarto» usan HTML explícito. Consulta la incidencia sobre los recuadros nativos de <strong>Quarto</strong> (<a href="https://github.com/quarto-dev/quarto-cli/issues/9963" class="external-link uri">https://github.com/quarto-dev/quarto-cli/issues/9963</a>).</p></li>
+<li><p>Los recuadros de <code>test/quarto-features.qmd</code> usan HTML explícito para comprobar los estilos de la plantilla. No prueban la conversión de recuadros nativos de <strong>Quarto</strong>.</p></li>
 <li><p><strong>pkgdown</strong> espera que uses el <a href="https://quarto-dev.github.io/quarto-r/articles/hello.html" class="external-link">formato de viñeta de <strong>Quarto</strong></a> o un formato HTML con <a href="https://quarto.org/docs/output-formats/html-basics.html#minimal-html" class="external-link"><code>minimal: true</code></a>. Solo se admiten viñetas HTML.</p></li>
 <li><p>Para cambiar los colores de los diagramas de <strong>Mermaid</strong>, usa CSS propio en lugar de los temas de <strong>Mermaid</strong> de <strong>Quarto</strong>. Consulta la <a href="https://quarto.org/docs/authoring/diagrams.html#customizing-mermaid" class="external-link">documentación de <strong>Quarto</strong></a>.</p></li>
 <li><p><strong>pkgdown</strong> transmite el valor de <code>lang</code> a <strong>Quarto</strong>, aunque los idiomas disponibles no coinciden del todo. Para añadir tus propias traducciones, consulta la <a href="https://quarto.org/docs/authoring/language.html" class="external-link">documentación de <strong>Quarto</strong></a>.</p></li>
@@ -143,9 +156,9 @@
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-puppies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-puppies" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-pitbull" class="quarto-float quarto-figure quarto-figure-center">
+<div id="fig-pitbull" class="quarto-float quarto-figure quarto-figure-center" alt="Boceto en blanco y negro de un cachorro de pitbull sentado de frente, con la cabeza inclinada, las orejas caídas y los ojos grandes.">
 <figure class="quarto-float quarto-subfloat-fig"><div aria-describedby="fig-pitbull-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="pitbull.jpg" data-ref-parent="fig-puppies">
+<img src="pitbull.jpg" data-ref-parent="fig-puppies" alt="Boceto en blanco y negro de un cachorro de pitbull sentado de frente, con la cabeza inclinada, las orejas caídas y los ojos grandes.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-pitbull-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) Boceto de un cachorro de pitbull
@@ -153,9 +166,9 @@
 </div>
 </div>
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-puppies" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-shar-pei" class="quarto-float quarto-figure quarto-figure-center">
+<div id="fig-shar-pei" class="quarto-float quarto-figure quarto-figure-center" alt="Boceto en blanco y negro de un cachorro de shar pei sentado de frente, con pliegues profundos en la frente, las mejillas, el pecho y las patas.">
 <figure class="quarto-float quarto-subfloat-fig"><div aria-describedby="fig-shar-pei-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="shar-pei.jpg" data-ref-parent="fig-puppies">
+<img src="shar-pei.jpg" data-ref-parent="fig-puppies" alt="Boceto en blanco y negro de un cachorro de shar pei sentado de frente, con pliegues profundos en la frente, las mejillas, el pecho y las patas.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-shar-pei-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Boceto de un cachorro de shar pei
@@ -172,7 +185,7 @@ Figura 1: Dos cachorros
 </h3>
 <p><span id="eq-black-scholes"><span class="math display">
 \frac{\partial \mathrm C}{ \partial \mathrm t } + \frac{1}{2}\sigma^{2} \mathrm S^{2}
-\frac{\partial^{2} \mathrm C}{\partial \mathrm C^2}
+\frac{\partial^{2} \mathrm C}{\partial \mathrm S^2}
   + \mathrm r \mathrm S \frac{\partial \mathrm C}{\partial \mathrm S}\ =
   \mathrm r \mathrm C
 \tag{1}</span></span></p>
@@ -191,7 +204,7 @@ Figura 1: Dos cachorros
 <li><label><input type="checkbox" checked>Ecuaciones</label></li>
 <li><label><input type="checkbox" checked>Referencias cruzadas</label></li>
 <li><label><input type="checkbox" checked>Notas al pie</label></li>
-<li><label><input type="checkbox" checked>Recuadros en HTML</label></li>
+<li><label><input type="checkbox" checked>Estilos de recuadros en HTML</label></li>
 </ul></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);

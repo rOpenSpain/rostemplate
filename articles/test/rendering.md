@@ -27,9 +27,10 @@ x
 #> [1] "a" "b" "c" "d"
 ```
 
-![Beicon](bacon.jpg)
+![Primer plano de lonchas de beicon crudo con franjas de carne y
+grasa.](bacon.jpg)
 
-Beicon
+Primer plano de lonchas de beicon crudo con franjas de carne y grasa.
 
 ## Etiqueta `details`
 
@@ -193,7 +194,7 @@ Bloque `<pre>` dentro de un elemento `<details>`.
 txt <- "Dentro de details"
 ```
 
-### Crayon
+### Resultados de consola con estilos
 
 ``` r
 
@@ -236,7 +237,7 @@ Sin sangría
 
 ## Sección sin numerar
 
-Esta sección debería mostrarse sin errores.
+Esta sección debería mostrarse sin numeración.
 
 ## Grupos de pestañas
 

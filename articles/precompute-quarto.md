@@ -12,9 +12,10 @@ ggplot(faithfuld, aes(waiting, eruptions)) +
 
 ![Mapa de calor de las erupciones del géiser Old Faithful. El eje
 horizontal muestra el tiempo entre erupciones y el vertical, su
-duración, ambos en minutos. El color indica la densidad estimada. Se
-observan dos grupos de erupciones, las breves tras esperas cortas y las
-prolongadas tras esperas largas.](./plot_quarto-1.png)
+duración, ambos en minutos. Los tonos claros indican una densidad mayor.
+Se observan dos grupos: esperas de unos 55 minutos con erupciones de 2
+minutos y esperas de unos 80 minutos con erupciones de 4,5
+minutos.](./plot_quarto-1.png)
 
 Densidad conjunta del tiempo de espera y la duración de las erupciones.
 

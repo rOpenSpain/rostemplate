@@ -14,7 +14,7 @@ g + geom_bar()
 
 ![Gráfico de barras del conjunto de datos mpg. El eje horizontal indica
 la clase de vehículo y el vertical, el número de vehículos. Los SUV son
-los más frecuentes y los biplazas, los menos frecuentes.
-](ggplot2_files/figure-html/setup-1.png)
+los más frecuentes, con 62 vehículos, y los biplazas, los menos
+frecuentes, con 5. ](ggplot2_files/figure-html/setup-1.png)
 
 Número de vehículos por clase.

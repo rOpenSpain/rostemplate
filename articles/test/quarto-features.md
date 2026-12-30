@@ -36,6 +36,10 @@ plt.show()
 
 ## Recuadros
 
+Estos ejemplos usan HTML explícito para comprobar los estilos de la
+plantilla. No dependen de la conversión de recuadros nativos de
+**Quarto**.
+
 Nota
 
 Los tipos de recuadro incluyen `note`, `tip`, `warning`, `caution` e
@@ -47,12 +51,13 @@ Los recuadros permiten destacar información, como esta advertencia.
 
 Importante
 
-Por defecto, el título indica el tipo de recuadro (nota, advertencia,
-importante, consejo o precaución).
+El título HTML coincide con el tipo de recuadro: nota, advertencia,
+importante, consejo o precaución.
 
 Consejo con título
 
-Este recuadro tiene un título personalizado. El título es opcional.
+Este recuadro HTML usa un título personalizado. También puede omitir el
+título.
 
 Precaución
 
@@ -84,21 +89,21 @@ flowchart LR
 
 ## Listas
 
-- Elemento 2
+- Elemento 2.
 
-  Continuación (sangría de cuatro espacios)
+  Esta continuación tiene una sangría de cuatro espacios.
 
 Otro ejemplo.
 
-1.  Lista numerada
+1.  Lista numerada.
 
-2.  Elemento 2
+2.  Elemento 2.
 
     ``` python
     print("¡Hola, mundo!")
     ```
 
-    1.  Elemento 1 del tercer nivel
+    1.  Elemento 1 del tercer nivel.
 
 Una lista de tareas.
 
@@ -110,7 +115,7 @@ Una definición.
 
 - Término:
 
-  Definición
+  Definición.
 
 ## Notas al pie
 
@@ -179,11 +184,15 @@ El resultado de esa celda de código en línea es un ejemplo.
 
 ## Figuras
 
-![](pitbull.jpg)
+![Boceto en blanco y negro de un cachorro de pitbull sentado de frente,
+con la cabeza inclinada, las orejas caídas y los ojos
+grandes.](pitbull.jpg)
 
 \(a\) Boceto de un cachorro de pitbull
 
-![](shar-pei.jpg)
+![Boceto en blanco y negro de un cachorro de shar pei sentado de frente,
+con pliegues profundos en la frente, las mejillas, el pecho y las
+patas.](shar-pei.jpg)
 
 \(b\) Boceto de un cachorro de shar pei
 

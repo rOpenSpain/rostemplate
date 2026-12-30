@@ -17,8 +17,8 @@
 <link href="../../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../../deps/headroom-0.11.0/headroom.min.js"></script><script src="../../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../../deps/search-1.0.0/fuse.min.js"></script><script src="../../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../../pkgdown.js"></script><meta property="og:title" content="Ejemplo de ggplot2">
-<meta name="description" content="Comprueba cómo muestra pkgdown los gráficos de ggplot2 en los artículos.">
-<meta property="og:description" content="Comprueba cómo muestra pkgdown los gráficos de ggplot2 en los artículos.">
+<meta name="description" content="Comprueba cómo muestra **pkgdown** los gráficos de **ggplot2** en los artículos.">
+<meta property="og:description" content="Comprueba cómo muestra **pkgdown** los gráficos de **ggplot2** en los artículos.">
 <meta property="og:image" content="https://ropenspain.github.io/rostemplate/logo.png">
 <meta property="og:image:alt" content="Logo de rOpenSpain">
 <meta name="twitter:card" content="summary_large_image">
@@ -52,9 +52,22 @@
     <li><h6 class="dropdown-header" data-toc-skip>Sobre rOpenSpain</h6></li>
     <li><a class="dropdown-item" href="../../articles/descargas.html">Descargas de paquetes de rOpenSpain</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Menú de pruebas</h6></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Quarto</h6></li>
+    <li><a class="dropdown-item" href="../../articles/test-quarto.html">Viñetas de Quarto</a></li>
+    <li><a class="dropdown-item" href="../../articles/test/quarto-features.html">Funciones de Quarto</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Interactivos</h6></li>
+    <li><a class="dropdown-item" href="../../articles/test/leaflet.html">Ejemplo de leaflet</a></li>
+    <li><a class="dropdown-item" href="../../articles/test/reactable.html">Ejemplo de reactable</a></li>
+    <li><a class="dropdown-item" href="../../articles/test/widgets.html">Widgets HTML</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Navegación</h6></li>
     <li><a class="dropdown-item" href="../../articles/menu/ggplot2.html">Ejemplo de ggplot2</a></li>
-    <li><a class="dropdown-item" href="../../articles/menu/highlight.html">Prueba de resaltado de sintaxis</a></li>
+    <li><a class="dropdown-item" href="../../articles/menu/highlight.html">Resaltado de sintaxis</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Precalculados</h6></li>
+    <li><a class="dropdown-item" href="../../articles/precompute-quarto.html">Viñeta precalculada de Quarto</a></li>
+    <li><a class="dropdown-item" href="../../articles/precompute.html">Viñeta precalculada de R Markdown</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../../articles/index.html">Más artículos...</a></li>
   </ul>
@@ -104,7 +117,7 @@
 <span><span class="co"># Número de vehículos de cada clase.</span></span>
 <span><span class="va">g</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_bar</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="ggplot2_files/figure-html/setup-1.png" class="r-plt" alt="Gráfico de barras del conjunto de datos mpg. El eje horizontal indica la clase de vehículo y el vertical, el número de vehículos. Los SUV son los más frecuentes y los biplazas, los menos frecuentes.
+<img src="ggplot2_files/figure-html/setup-1.png" class="r-plt" alt="Gráfico de barras del conjunto de datos mpg. El eje horizontal indica la clase de vehículo y el vertical, el número de vehículos. Los SUV son los más frecuentes, con 62 vehículos, y los biplazas, los menos frecuentes, con 5.
 " width="2187.5"><p class="caption">
 Número de vehículos por clase.
 </p>
