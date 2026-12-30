@@ -40,11 +40,10 @@ stats <- download_prepare(
   "https://raw.githubusercontent.com/rOpenSpain/rOpenSpain.r-universe.dev/master/packages.json",
   "ropenspain"
 )
-dwn <- stats$daily
-fechas <- stats$dates
-# La fecha más reciente puede contener ceros provisionales de cranlogs.
-report_date <- max(dwn$date)
-dwn <- filter(dwn, date < report_date)
+report <- download_report(stats)
+dwn <- report$daily
+fechas <- report$dates
+report_date <- report$cutoff + 1
 
 # Agrupa por mes.
 library(lubridate)
@@ -67,9 +66,9 @@ fact <- dwn_m |>
 dwn_m$package <- factor(dwn_m$package, levels = unique(fact))
 ```
 
-Los datos abarcan desde 2016 hasta el `r format(report_date - 1, "%Y-%m-%d")`.
-Se deja un día adicional de margen para la actualización de cranlogs.
-Se incluyen paquetes activos y archivados. El último mes puede estar incompleto.
+Descargas del [espejo de CRAN de RStudio](https://cranlogs.r-pkg.org/) desde 2016
+hasta el `r format(report_date - 1, "%Y-%m-%d")`.
+Se muestran paquetes activos en CRAN. El último mes puede estar incompleto.
 
 `r if (length(stats$unpublished)) paste("Sin publicaciones detectadas en CRAN:", paste(stats$unpublished, collapse = ", "))`
 
@@ -153,6 +152,9 @@ dwn_w |>
 
 ### Datos sobre descargas
 
+Medias diarias del historial disponible. El total promedia las descargas diarias
+conjuntas.
+
 ```{r}
 #| label: datos
 #| echo: false
@@ -183,9 +185,10 @@ avg_daily <- dwn |>
   group_by(package) |>
   summarise(avg = round(mean(count, na.rm = TRUE), 1))
 
-avg_daily_all <- avg_daily |>
-  ungroup() |>
-  summarise(avg = round(sum(avg, na.rm = TRUE), 1))
+avg_daily_all <- dwn |>
+  group_by(date) |>
+  summarise(downloads = sum(count), .groups = "drop") |>
+  summarise(avg = mean(downloads))
 
 # Combina las métricas y asigna nombres legibles.
 end <-
@@ -240,25 +243,14 @@ reactable(
       if (!is.numeric(values)) {
         return()
       }
-      prettyNum(sum(values), big.mark = ".", decimal.mark = ",")
+      prettyNum(sum(values, na.rm = TRUE), big.mark = ".", decimal.mark = ",")
     }
   ),
   paginationType = "jump",
   elementId = "cran-dwn",
   columns = list(
     paquete = colDef(
-      cell = function(value) {
-        # Muestra el valor como enlace.
-        url <- paste0("https://CRAN.R-project.org/package=", value)
-        badge <- paste0("https://badges.cranchecks.info/worst/", value, ".svg")
-        link <- htmltools::a(href = url, target = "_blank", as.character(value))
-        div(
-          div(link, style = list(fontWeight = "bold")),
-          div(htmltools::img(src = badge, alt = as.character(value)),
-            style = list(fontSize = "75%")
-          )
-        )
-      },
+      cell = \(value) download_package_cell(value),
       align = "left",
       sticky = "left",
       rowHeader = TRUE
@@ -278,14 +270,41 @@ reactable(
 )
 ```
 
+## Historial de paquetes archivados
+
+`r if (!nrow(report$archived)) "No hay paquetes archivados con datos de descargas en este catálogo."`
+
+Descargas acumuladas de paquetes archivados, excluidas de los totales
+principales.
+
+```{r}
+#| label: archived-downloads
+#| echo: false
+if (nrow(report$archived)) {
+  reactable(
+    report$archived,
+    searchable = TRUE,
+    striped = TRUE,
+    elementId = "cran-archived",
+    columns = list(
+      package = colDef(
+        name = "Paquete",
+        cell = \(value) download_package_cell(value, archived = TRUE),
+        rowHeader = TRUE
+      ),
+      downloads = colDef(
+        name = "Descargas acumuladas",
+        format = colFormat(separators = TRUE)
+      )
+    )
+  )
+}
+```
+
 ## En Posit Package Manager
 
 Metadatos de paquetes de [rOpenSpain](https://ropenspain.es/) desde
 [**Posit Package Manager**](https://packagemanager.posit.co/client/#/).
-
-Los recuentos de descargas de Posit no se muestran porque el endpoint de
-metadatos no proporciona un período de medición verificado. La tabla conserva
-los metadatos de los paquetes activos en CRAN.
 
 ```{r}
 #| label: data-posit
@@ -308,7 +327,7 @@ reactable(
       if (!is.numeric(values)) {
         return()
       }
-      prettyNum(sum(values), big.mark = ".", decimal.mark = ",")
+      prettyNum(sum(values, na.rm = TRUE), big.mark = ".", decimal.mark = ",")
     }
   ),
   paginationType = "jump",

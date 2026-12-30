@@ -1,6 +1,6 @@
 # rostemplate (versión de desarrollo)
 
-- El artículo de descargas usa el catálogo de rOpenSpain, conserva los paquetes archivados y calcula períodos seguros a final de mes. Los datos remotos se guardan en caché con avisos explícitos cuando se reutilizan, y la tabla de Posit muestra metadatos en lugar de recuentos de descargas sin verificar.
+- El artículo de descargas usa el catálogo de rOpenSpain y separa las estadísticas de paquetes activos del historial de archivados. Los períodos son seguros a final de mes y dejan un margen de actualización. Los archivados quedan fuera de los totales y los badges principales. Los datos remotos se guardan en caché con avisos explícitos cuando se reutilizan, y la tabla de Posit muestra metadatos en lugar de recuentos de descargas sin verificar.
 - Los metadatos y los roles de autor tienen contraste suficiente en ambos modos. Los enlaces del contenido y del pie de página permanecen subrayados, el foco de teclado es visible y se mejora el contraste de **diffviewer** (#38).
 - Los bloques de código contienen las líneas largas y conservan los colores de los tokens enlazados. El diseño móvil unifica el espaciado del código y mantiene los controles de navegación en una fila sin desbordar la barra lateral (#38).
 - El elemento activo de la barra de navegación usa el fondo violeta y la franja superior oscura del sitio de rOpenSpain.
