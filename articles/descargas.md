@@ -8,7 +8,7 @@ Descargas de paquetes de [rOpenSpain](https://ropenspain.es/) desde
 CRAN.
 
 Los datos abarcan desde 2016 hasta el 2026-12-29. Se incluyen paquetes
-activos y archivados; el mes en curso puede estar incompleto.
+activos y archivados. El mes en curso puede estar incompleto.
 
 Sin publicaciones detectadas en CRAN: BOE, caRtociudad, CatastRoEus,
 CatastRoNav, comidistar, enseResp, INEbaseR, istacbaser,
