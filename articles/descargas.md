@@ -1,6 +1,6 @@
 # Descargas de paquetes de rOpenSpain
 
-*Fecha de actualización: 30 dic 2026*
+*Fecha de actualización: 31 dic 2026*
 
 ## En CRAN
 
@@ -8,7 +8,7 @@ Descargas de paquetes de [rOpenSpain](https://ropenspain.es/) desde
 CRAN.
 
 Descargas del [espejo de CRAN de RStudio](https://cranlogs.r-pkg.org/)
-desde 2016 hasta el 2026-12-28. Se muestran paquetes activos en CRAN. El
+desde 2016 hasta el 2026-12-29. Se muestran paquetes activos en CRAN. El
 último mes puede estar incompleto.
 
 Sin publicaciones detectadas en CRAN: BOE, caRtociudad, CatastRoEus,
